@@ -1,0 +1,1855 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="teal" data-preference="system" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>PoE2 国际服赛季高价值物品与获取方式 · 2026-12-27</title>
+<script>(()=>{
+ const match=location.hash.match(/^#(teal|blue|amber)(?:-(light|dark|system))?$/);
+ const page=document.documentElement;
+ page.dataset.theme=match?.[1]||'teal';
+ page.dataset.preference=match?.[2]||'system';
+ page.dataset.mode=page.dataset.preference==='system' ?
+  (window.matchMedia?.('(prefers-color-scheme: dark)').matches?'dark':'light') : page.dataset.preference;
+})();
+</script>
+<style>/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
+@layer properties;
+:root, :host {
+--color-amber-50: oklch(98.7% 0.022 95.277);
+--color-amber-100: oklch(96.2% 0.059 95.617);
+--color-amber-300: oklch(87.9% 0.169 91.605);
+--color-amber-400: oklch(82.8% 0.189 84.429);
+--color-amber-600: oklch(66.6% 0.179 58.318);
+--color-amber-700: oklch(55.5% 0.163 48.998);
+--color-amber-800: oklch(47.3% 0.137 46.201);
+--color-amber-900: oklch(41.4% 0.112 45.904);
+--color-amber-950: oklch(27.9% 0.077 45.635);
+--color-emerald-300: oklch(84.5% 0.143 164.978);
+--color-emerald-700: oklch(50.8% 0.118 165.612);
+--color-emerald-800: oklch(43.2% 0.095 166.913);
+--color-teal-100: oklch(95.3% 0.051 180.801);
+--color-teal-300: oklch(85.5% 0.138 181.071);
+--color-teal-400: oklch(77.7% 0.152 181.912);
+--color-teal-600: oklch(60% 0.118 184.704);
+--color-teal-700: oklch(51.1% 0.096 186.391);
+--color-teal-800: oklch(43.7% 0.078 188.216);
+--color-teal-900: oklch(38.6% 0.063 188.416);
+--color-cyan-900: oklch(39.8% 0.07 227.392);
+--color-slate-50: oklch(98.4% 0.003 247.858);
+--color-slate-100: oklch(96.8% 0.007 247.896);
+--color-slate-200: oklch(92.9% 0.013 255.508);
+--color-slate-300: oklch(86.9% 0.022 252.894);
+--color-slate-400: oklch(70.4% 0.04 256.788);
+--color-slate-500: oklch(55.4% 0.046 257.417);
+--color-slate-600: oklch(44.6% 0.043 257.281);
+--color-slate-700: oklch(37.2% 0.044 257.287);
+--color-slate-800: oklch(27.9% 0.041 260.031);
+--color-slate-900: oklch(20.8% 0.042 265.755);
+--color-slate-950: oklch(12.9% 0.042 264.695);
+--color-gray-600: oklch(44.6% 0.03 256.802);
+--color-gray-800: oklch(27.8% 0.033 256.848);
+--color-stone-100: oklch(97% 0.001 106.424);
+--color-stone-200: oklch(92.3% 0.003 48.717);
+--color-stone-300: oklch(86.9% 0.005 56.366);
+--color-stone-400: oklch(70.9% 0.01 56.259);
+--color-stone-600: oklch(44.4% 0.011 73.639);
+--color-stone-700: oklch(37.4% 0.01 67.558);
+--color-stone-800: oklch(26.8% 0.007 34.298);
+--color-stone-900: oklch(21.6% 0.006 56.043);
+--color-stone-950: oklch(14.7% 0.004 49.25);
+--color-black: #000;
+--color-white: #fff;
+--font-weight-medium: 500;
+--color-classic-100: #cfe2ff;
+--color-classic-300: #6ea8fe;
+--color-classic-500: #0d6efd;
+--color-classic-600: #0a58ca;
+--color-classic-700: #084298;
+}
+:root {
+color-scheme: light;
+--max: 1480px;
+--radius: 8px;
+font-family: "Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+font-size: 14px;
+line-height: 1.5;
+font-variant-numeric: tabular-nums;
+--teal-dot: var(--color-teal-600);
+--blue-dot: var(--color-classic-500);
+--amber-dot: var(--color-amber-600);
+--good: var(--color-emerald-800);
+--surface: var(--color-white);
+--head-ink: var(--color-white);
+--sort-ink: var(--color-white);
+--rule: var(--line);
+@supports (color: color-mix(in lab, red, red)) {
+--rule: color-mix(in oklab,var(--line) 64%,var(--surface));
+}
+--shadow: 0 2px 3px color-mix(in srgb,oklch(12.9% 0.042 264.695) 7%,transparent),0 8px 26px var(--head);
+@supports (color: color-mix(in lab, red, red)) {
+--shadow: 0 2px 3px color-mix(in oklab,var(--color-slate-950) 7%,transparent),0 8px 26px color-mix(in oklab,var(--head) 7%,transparent);
+}
+--stripe: var(--paper);
+@supports (color: color-mix(in lab, red, red)) {
+--stripe: color-mix(in oklab,var(--paper) 47%,var(--surface));
+}
+--edge: var(--hot);
+@supports (color: color-mix(in lab, red, red)) {
+--edge: color-mix(in oklab,var(--hot) 36%,var(--surface));
+}
+--selected: var(--hot);
+@supports (color: color-mix(in lab, red, red)) {
+--selected: color-mix(in oklab,var(--hot) 13%,var(--surface));
+}
+--muted-bg: var(--line);
+@supports (color: color-mix(in lab, red, red)) {
+--muted-bg: color-mix(in oklab,var(--line) 38%,var(--surface));
+}
+--hover: var(--hot);
+@supports (color: color-mix(in lab, red, red)) {
+--hover: color-mix(in oklab,var(--hot) 16%,var(--surface));
+}
+--sort-bg: var(--head);
+@supports (color: color-mix(in lab, red, red)) {
+--sort-bg: color-mix(in oklab,var(--head) 61%,var(--hot));
+}
+}
+:root[data-mode=dark] {
+color-scheme: dark;
+--teal-dot: var(--color-teal-300);
+--blue-dot: var(--color-classic-300);
+--amber-dot: var(--color-amber-300);
+--good: var(--color-emerald-300);
+--head-ink: var(--ink);
+--sort-ink: var(--active);
+--stripe: var(--surface);
+@supports (color: color-mix(in lab, red, red)) {
+--stripe: color-mix(in oklab,var(--surface) 76%,var(--line));
+}
+--rule: var(--line);
+@supports (color: color-mix(in lab, red, red)) {
+--rule: color-mix(in oklab,var(--line) 57%,var(--surface));
+}
+--sort-bg: var(--head);
+@supports (color: color-mix(in lab, red, red)) {
+--sort-bg: color-mix(in oklab,var(--head) 91%,var(--hot));
+}
+--shadow: 0 4px 20px color-mix(in srgb,#000 12%,transparent);
+@supports (color: color-mix(in lab, red, red)) {
+--shadow: 0 4px 20px color-mix(in oklab,var(--color-black) 12%,transparent);
+}
+}
+:root[data-theme=teal] {
+--dot: var(--teal-dot);
+--paper: color-mix(in srgb,oklch(92.9% 0.013 255.508) 75%,oklch(95.3% 0.051 180.801));
+@supports (color: color-mix(in lab, red, red)) {
+--paper: color-mix(in oklab,var(--color-slate-200) 75%,var(--color-teal-100));
+}
+--ink: var(--color-slate-950);
+--secondary: var(--color-slate-700);
+--dim: var(--color-slate-600);
+--line: color-mix(in srgb,oklch(86.9% 0.022 252.894) 74%,oklch(51.1% 0.096 186.391));
+@supports (color: color-mix(in lab, red, red)) {
+--line: color-mix(in oklab,var(--color-slate-300) 74%,var(--color-teal-700));
+}
+--faint: color-mix(in srgb,oklch(70.4% 0.04 256.788) 65%,oklch(43.7% 0.078 188.216));
+@supports (color: color-mix(in lab, red, red)) {
+--faint: color-mix(in oklab,var(--color-slate-400) 65%,var(--color-teal-800));
+}
+--head: color-mix(in srgb,oklch(38.6% 0.063 188.416) 76%,oklch(27.9% 0.041 260.031));
+@supports (color: color-mix(in lab, red, red)) {
+--head: color-mix(in oklab,var(--color-teal-900) 76%,var(--color-slate-800));
+}
+--active: var(--color-teal-800);
+--hot: var(--color-teal-600);
+}
+:root[data-theme=teal][data-mode=dark] {
+--paper: color-mix(in srgb,oklch(12.9% 0.042 264.695) 43%,oklch(20.8% 0.042 265.755));
+@supports (color: color-mix(in lab, red, red)) {
+--paper: color-mix(in oklab,var(--color-slate-950) 43%,var(--color-slate-900));
+}
+--surface: color-mix(in srgb,oklch(20.8% 0.042 265.755) 86%,oklch(39.8% 0.07 227.392));
+@supports (color: color-mix(in lab, red, red)) {
+--surface: color-mix(in oklab,var(--color-slate-900) 86%,var(--color-cyan-900));
+}
+--ink: var(--color-slate-100);
+--secondary: var(--color-slate-300);
+--dim: var(--color-slate-400);
+--line: var(--color-slate-700);
+--faint: var(--color-slate-600);
+--head: color-mix(in srgb,oklch(27.9% 0.041 260.031) 54%,oklch(38.6% 0.063 188.416));
+@supports (color: color-mix(in lab, red, red)) {
+--head: color-mix(in oklab,var(--color-slate-800) 54%,var(--color-teal-900));
+}
+--active: var(--color-teal-300);
+--hot: var(--color-teal-400);
+}
+:root[data-theme=blue] {
+--dot: var(--blue-dot);
+--paper: color-mix(in srgb,oklch(92.9% 0.013 255.508) 78%,#cfe2ff);
+@supports (color: color-mix(in lab, red, red)) {
+--paper: color-mix(in oklab,var(--color-slate-200) 78%,var(--color-classic-100));
+}
+--surface: color-mix(in srgb,#fff 52%,oklch(98.4% 0.003 247.858));
+@supports (color: color-mix(in lab, red, red)) {
+--surface: color-mix(in oklab,var(--color-white) 52%,var(--color-slate-50));
+}
+--ink: var(--color-slate-800);
+--secondary: color-mix(in srgb,oklch(37.2% 0.044 257.287) 60%,oklch(44.6% 0.043 257.281));
+@supports (color: color-mix(in lab, red, red)) {
+--secondary: color-mix(in oklab,var(--color-slate-700) 60%,var(--color-slate-600));
+}
+--dim: color-mix(in srgb,oklch(44.6% 0.043 257.281) 83%,oklch(55.4% 0.046 257.417));
+@supports (color: color-mix(in lab, red, red)) {
+--dim: color-mix(in oklab,var(--color-slate-600) 83%,var(--color-slate-500));
+}
+--line: color-mix(in srgb,oklch(86.9% 0.022 252.894) 80%,oklch(55.4% 0.046 257.417));
+@supports (color: color-mix(in lab, red, red)) {
+--line: color-mix(in oklab,var(--color-slate-300) 80%,var(--color-slate-500));
+}
+--faint: var(--color-slate-400);
+--head: color-mix(in srgb,oklch(44.6% 0.043 257.281) 60%,#084298);
+@supports (color: color-mix(in lab, red, red)) {
+--head: color-mix(in oklab,var(--color-slate-600) 60%,var(--color-classic-700));
+}
+--head-ink: var(--color-slate-100);
+--active: color-mix(in srgb,#0a58ca 70%,oklch(55.4% 0.046 257.417));
+@supports (color: color-mix(in lab, red, red)) {
+--active: color-mix(in oklab,var(--color-classic-600) 70%,var(--color-slate-500));
+}
+--hot: color-mix(in srgb,#0d6efd 72%,oklch(55.4% 0.046 257.417));
+@supports (color: color-mix(in lab, red, red)) {
+--hot: color-mix(in oklab,var(--color-classic-500) 72%,var(--color-slate-500));
+}
+--sort-bg: var(--head);
+@supports (color: color-mix(in lab, red, red)) {
+--sort-bg: color-mix(in oklab,var(--head) 76%,var(--hot));
+}
+--good: color-mix(in srgb,oklch(50.8% 0.118 165.612) 48%,oklch(44.6% 0.043 257.281));
+@supports (color: color-mix(in lab, red, red)) {
+--good: color-mix(in oklab,var(--color-emerald-700) 48%,var(--color-slate-600));
+}
+--hover: var(--hot);
+@supports (color: color-mix(in lab, red, red)) {
+--hover: color-mix(in oklab,var(--hot) 12%,var(--surface));
+}
+}
+:root[data-theme=blue][data-mode=dark] {
+--paper: color-mix(in srgb,oklch(27.8% 0.033 256.848) 62%,oklch(20.8% 0.042 265.755));
+@supports (color: color-mix(in lab, red, red)) {
+--paper: color-mix(in oklab,var(--color-gray-800) 62%,var(--color-slate-900));
+}
+--surface: color-mix(in srgb,oklch(27.8% 0.033 256.848) 80%,oklch(37.2% 0.044 257.287));
+@supports (color: color-mix(in lab, red, red)) {
+--surface: color-mix(in oklab,var(--color-gray-800) 80%,var(--color-slate-700));
+}
+--ink: var(--color-slate-200);
+--secondary: color-mix(in srgb,oklch(86.9% 0.022 252.894) 72%,oklch(70.4% 0.04 256.788));
+@supports (color: color-mix(in lab, red, red)) {
+--secondary: color-mix(in oklab,var(--color-slate-300) 72%,var(--color-slate-400));
+}
+--dim: color-mix(in srgb,oklch(70.4% 0.04 256.788) 72%,oklch(86.9% 0.022 252.894));
+@supports (color: color-mix(in lab, red, red)) {
+--dim: color-mix(in oklab,var(--color-slate-400) 72%,var(--color-slate-300));
+}
+--line: color-mix(in srgb,oklch(37.2% 0.044 257.287) 68%,oklch(44.6% 0.03 256.802));
+@supports (color: color-mix(in lab, red, red)) {
+--line: color-mix(in oklab,var(--color-slate-700) 68%,var(--color-gray-600));
+}
+--faint: color-mix(in srgb,oklch(44.6% 0.043 257.281) 72%,oklch(55.4% 0.046 257.417));
+@supports (color: color-mix(in lab, red, red)) {
+--faint: color-mix(in oklab,var(--color-slate-600) 72%,var(--color-slate-500));
+}
+--head: color-mix(in srgb,oklch(37.2% 0.044 257.287) 75%,#084298);
+@supports (color: color-mix(in lab, red, red)) {
+--head: color-mix(in oklab,var(--color-slate-700) 75%,var(--color-classic-700));
+}
+--head-ink: var(--color-slate-300);
+--active: color-mix(in srgb,#6ea8fe 58%,oklch(86.9% 0.022 252.894));
+@supports (color: color-mix(in lab, red, red)) {
+--active: color-mix(in oklab,var(--color-classic-300) 58%,var(--color-slate-300));
+}
+--hot: var(--color-classic-300);
+--sort-bg: var(--head);
+@supports (color: color-mix(in lab, red, red)) {
+--sort-bg: color-mix(in oklab,var(--head) 92%,var(--hot));
+}
+--sort-ink: var(--active);
+--good: color-mix(in srgb,oklch(84.5% 0.143 164.978) 44%,oklch(70.4% 0.04 256.788));
+@supports (color: color-mix(in lab, red, red)) {
+--good: color-mix(in oklab,var(--color-emerald-300) 44%,var(--color-slate-400));
+}
+--hover: var(--hot);
+@supports (color: color-mix(in lab, red, red)) {
+--hover: color-mix(in oklab,var(--hot) 10%,var(--surface));
+}
+}
+:root[data-theme=amber] {
+--dot: var(--amber-dot);
+--paper: color-mix(in srgb,oklch(92.3% 0.003 48.717) 64%,oklch(96.2% 0.059 95.617));
+@supports (color: color-mix(in lab, red, red)) {
+--paper: color-mix(in oklab,var(--color-stone-200) 64%,var(--color-amber-100));
+}
+--surface: color-mix(in srgb,oklch(98.7% 0.022 95.277) 33%,#fff);
+@supports (color: color-mix(in lab, red, red)) {
+--surface: color-mix(in oklab,var(--color-amber-50) 33%,var(--color-white));
+}
+--ink: var(--color-stone-950);
+--secondary: var(--color-stone-700);
+--dim: var(--color-stone-600);
+--line: color-mix(in srgb,oklch(86.9% 0.005 56.366) 78%,oklch(55.5% 0.163 48.998));
+@supports (color: color-mix(in lab, red, red)) {
+--line: color-mix(in oklab,var(--color-stone-300) 78%,var(--color-amber-700));
+}
+--faint: color-mix(in srgb,oklch(70.9% 0.01 56.259) 65%,oklch(47.3% 0.137 46.201));
+@supports (color: color-mix(in lab, red, red)) {
+--faint: color-mix(in oklab,var(--color-stone-400) 65%,var(--color-amber-800));
+}
+--head: color-mix(in srgb,oklch(26.8% 0.007 34.298) 46%,oklch(41.4% 0.112 45.904));
+@supports (color: color-mix(in lab, red, red)) {
+--head: color-mix(in oklab,var(--color-stone-800) 46%,var(--color-amber-900));
+}
+--active: var(--color-amber-900);
+--hot: var(--color-amber-700);
+}
+:root[data-theme=amber][data-mode=dark] {
+--paper: color-mix(in srgb,oklch(14.7% 0.004 49.25) 78%,oklch(21.6% 0.006 56.043));
+@supports (color: color-mix(in lab, red, red)) {
+--paper: color-mix(in oklab,var(--color-stone-950) 78%,var(--color-stone-900));
+}
+--surface: color-mix(in srgb,oklch(21.6% 0.006 56.043) 86%,oklch(27.9% 0.077 45.635));
+@supports (color: color-mix(in lab, red, red)) {
+--surface: color-mix(in oklab,var(--color-stone-900) 86%,var(--color-amber-950));
+}
+--ink: var(--color-stone-100);
+--secondary: var(--color-stone-300);
+--dim: var(--color-stone-400);
+--line: color-mix(in srgb,oklch(37.4% 0.01 67.558) 72%,oklch(41.4% 0.112 45.904));
+@supports (color: color-mix(in lab, red, red)) {
+--line: color-mix(in oklab,var(--color-stone-700) 72%,var(--color-amber-900));
+}
+--faint: color-mix(in srgb,oklch(44.4% 0.011 73.639) 65%,oklch(47.3% 0.137 46.201));
+@supports (color: color-mix(in lab, red, red)) {
+--faint: color-mix(in oklab,var(--color-stone-600) 65%,var(--color-amber-800));
+}
+--head: color-mix(in srgb,oklch(41.4% 0.112 45.904) 44%,oklch(26.8% 0.007 34.298));
+@supports (color: color-mix(in lab, red, red)) {
+--head: color-mix(in oklab,var(--color-amber-900) 44%,var(--color-stone-800));
+}
+--active: var(--color-amber-300);
+--hot: var(--color-amber-400);
+}
+* {
+box-sizing: border-box;
+}
+body {
+margin: 0;
+background: var(--paper);
+color: var(--ink);
+-webkit-font-smoothing: antialiased;
+}
+.sprites {
+position: absolute;
+width: 0;
+height: 0;
+overflow: hidden;
+}
+svg {
+width: 16px;
+height: 16px;
+stroke: currentColor;
+stroke-width: 1.8;
+stroke-linecap: round;
+stroke-linejoin: round;
+fill: none;
+flex-shrink: 0;
+vertical-align: -3px;
+}
+main {
+max-width: var(--max);
+width: calc(100% - 64px);
+margin: 0 auto;
+padding: 26px 0 46px;
+}
+button,select,input {
+font: inherit;
+color: inherit;
+margin: 0;
+line-height: 1.4;
+}
+button {
+background: none;
+border: 0;
+padding: 0;
+cursor: pointer;
+}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,.frame:focus-visible,summary:focus-visible,[data-tip]:focus-visible {
+outline: 2px solid var(--hot);
+outline-offset: 2px;
+}
+a {
+color: var(--active);
+text-decoration: none;
+}
+a:hover {
+text-decoration: underline;
+text-underline-offset: 3px;
+}
+::selection {
+background: var(--active);
+color: var(--surface);
+}
+[hidden] {
+display: none !important;
+}
+header,.summary,.bar,.tools,.picker,.fx,.search,.select,.sources {
+display: flex;
+align-items: center;
+}
+header {
+justify-content: space-between;
+gap: 10px 25px;
+flex-wrap: wrap;
+margin-bottom: 19px;
+}
+h1,h2,h3,p,ul {
+margin: 0;
+}
+h1 {
+font-size: clamp(21px,1.56vw,25px);
+font-weight: 660;
+line-height: 1.35;
+letter-spacing: -.025em;
+}
+h1 span {
+color: var(--active);
+font-weight: 760;
+letter-spacing: -.045em;
+margin-right: 3px;
+}
+.summary {
+gap: 4px 0;
+color: var(--secondary);
+font-size: 13px;
+white-space: nowrap;
+flex-wrap: wrap;
+}
+.summary span {
+display: inline-flex;
+align-items: center;
+gap: 4px;
+}
+.summary span+span:before {
+content: "";
+display: inline-block;
+width: 1px;
+height: 13px;
+background: var(--faint);
+margin: 0 11px 0 15px;
+}
+.summary span:last-child {
+gap: 0;
+}
+.summary strong {
+font-weight: 650;
+color: var(--ink);
+}
+.summary b {
+font-weight: 400;
+color: var(--dim);
+}
+.bar {
+gap: 12px 20px;
+font-size: 13px;
+margin-bottom: 14px;
+justify-content: space-between;
+flex-wrap: wrap;
+}
+.tools,.picker {
+gap: 9px;
+}
+.tools {
+flex: 1 1 auto;
+}
+.search,.select {
+border: 1px solid var(--faint);
+background: var(--surface);
+height: 36px;
+border-radius: var(--radius);
+color: var(--secondary);
+}
+.search {
+gap: 8px;
+max-width: 320px;
+flex: auto;
+padding: 0 9px 0 11px;
+}
+.search svg,.select svg {
+color: var(--dim);
+}
+input[type=search] {
+min-width: 0;
+width: 100%;
+height: 100%;
+background: none;
+border: none;
+outline: none;
+padding: 0;
+color: var(--ink);
+}
+input::placeholder {
+color: var(--dim);
+opacity: 1;
+}
+.search:focus-within,.select:focus-within {
+border-color: var(--hot);
+box-shadow: 0 0 0 2px var(--selected);
+}
+.select {
+position: relative;
+}
+select {
+height: 100%;
+width: 134px;
+appearance: none;
+padding: 0 29px 0 11px;
+cursor: pointer;
+background: none;
+border: none;
+white-space: nowrap;
+text-overflow: ellipsis;
+}
+select#status {
+width: 111px;
+}
+option {
+background: var(--surface);
+color: var(--ink);
+}
+.select svg {
+pointer-events: none;
+position: absolute;
+right: 9px;
+width: 15px;
+}
+#count {
+margin: 0 3px 0 4px;
+color: var(--dim);
+white-space: nowrap;
+font-size: 13px;
+}
+.fx {
+gap: 9px;
+white-space: nowrap;
+color: var(--dim);
+font-size: 13px;
+}
+.fx strong {
+font-weight: 600;
+color: var(--ink);
+}
+.fx i {
+font-style: normal;
+}
+.choice {
+position: relative;
+flex-shrink: 0;
+}
+.trigger,.menu button {
+display: inline-flex;
+align-items: center;
+--tw-font-weight: var(--font-weight-medium);
+font-weight: var(--font-weight-medium);
+white-space: nowrap;
+-webkit-user-select: none;
+user-select: none;
+}
+.trigger {
+height: 36px;
+gap: 9px;
+border: 1px solid var(--faint);
+border-radius: var(--radius);
+padding: 0 10px 0 12px;
+color: var(--ink);
+background: var(--surface);
+}
+.trigger[aria-expanded=true],.trigger:hover {
+border-color: var(--hot);
+color: var(--active);
+background: var(--stripe);
+}
+.trigger[aria-expanded=true] {
+box-shadow: 0 0 0 2px var(--edge);
+}
+.caret {
+width: 15px;
+color: var(--dim);
+}
+.trigger[aria-expanded=true] .caret {
+transform: rotate(180deg);
+color: inherit;
+}
+#palette-name {
+min-width: 3em;
+text-align: left;
+}
+.swatch {
+display: block;
+border-radius: calc(infinity * 1px);
+width: 11px;
+height: 11px;
+background: var(--dot);
+}
+[data-value=teal] {
+--dot: var(--teal-dot);
+}
+[data-value=blue] {
+--dot: var(--blue-dot);
+}
+[data-value=amber] {
+--dot: var(--amber-dot);
+}
+#mode {
+gap: 6px;
+}
+.mode-icon {
+width: 18px;
+height: 18px;
+stroke-width: 1.85;
+color: var(--active);
+}
+.menu {
+position: absolute;
+right: 0px;
+z-index: 30;
+top: calc(100% + 7px);
+width: 152px;
+padding: 5px;
+border: 1px solid var(--line);
+border-radius: calc(var(--radius) + 3px);
+background: var(--surface);
+color: var(--secondary);
+box-shadow: 0 3px 7px rgb(0 0 0 / .08), 0 10px 25px rgb(0 0 0 / .15);
+}
+.menu button {
+width: 100%;
+display: flex;
+gap: 10px;
+min-height: 36px;
+padding: 0 10px;
+border-radius: calc(var(--radius) - 2px);
+text-align: left;
+}
+.menu button + button {
+margin-top: 2px;
+}
+.menu .swatch {
+margin: 0 2.5px;
+}
+.menu .check {
+visibility: hidden;
+margin-left: auto;
+stroke-width: 2.4;
+}
+.menu [aria-checked=true] {
+color: var(--active);
+background: var(--selected);
+font-weight: 600;
+}
+.menu [aria-checked=true] .check {
+visibility: visible;
+}
+.menu [aria-checked=false]:is(:hover,:focus-visible) {
+background: var(--muted-bg);
+color: var(--ink);
+}
+.menu button:focus-visible {
+outline-offset: -2px;
+}
+.search,.select,.trigger {
+box-shadow: 0 1px 2px rgb(0 0 0 / .05);
+}
+.search:hover,.select:hover {
+border-color: var(--hot);
+}
+.frame {
+position: relative;
+border: 1px solid var(--line);
+border-radius: calc(var(--radius) + 2px);
+box-shadow: var(--shadow);
+overflow: auto;
+background: var(--surface);
+max-height: calc(100vh - 155px);
+min-height: min(230px,38vh);
+scrollbar-width: thin;
+scrollbar-color: var(--faint) var(--surface);
+scroll-padding-top: 42px;
+}
+table {
+width: 100%;
+border-collapse: separate;
+border-spacing: 0;
+font-size: 13.5px;
+text-align: left;
+line-height: 1.42;
+}
+#items {
+min-width: 1180px;
+table-layout: fixed;
+}
+.rank {
+width: 3.2%;
+}
+.category {
+width: 7.8%;
+}
+.ename {
+width: 15.5%;
+}
+.zname {
+width: 11.2%;
+}
+.base {
+width: 9.7%;
+}
+.variant {
+width: 5.7%;
+}
+.price {
+width: 8.2%;
+}
+.time {
+width: 9.5%;
+}
+.liq {
+width: 6%;
+}
+.ref {
+width: 4.6%;
+}
+th,td {
+padding: 10px 10px;
+vertical-align: middle;
+}
+th {
+position: sticky;
+top: 0;
+z-index: 2;
+padding-top: 0;
+padding-bottom: 0;
+background: var(--head);
+height: 41px;
+font-size: 13px;
+white-space: nowrap;
+border-bottom: 1px solid var(--line);
+font-weight: 620;
+color: var(--head-ink);
+}
+th button {
+display: inline-flex;
+align-items: center;
+gap: 4px;
+min-height: 34px;
+white-space: nowrap;
+font-weight: inherit;
+vertical-align: middle;
+}
+th svg {
+width: 13px;
+height: 13px;
+opacity: .65;
+}
+th:is([aria-sort=ascending],[aria-sort=descending]) {
+color: var(--sort-ink);
+background: var(--sort-bg);
+}
+th button:hover {
+text-decoration: underline;
+text-underline-offset: 4px;
+}
+th button:focus-visible {
+outline-color: var(--head-ink);
+outline-offset: 0;
+}
+th:not([aria-sort=none]) svg {
+opacity: 1;
+stroke-width: 2.25;
+}
+th[aria-sort=ascending] svg {
+transform: rotate(180deg);
+}
+td {
+border-bottom: 1px solid var(--rule);
+overflow-wrap: anywhere;
+color: var(--secondary);
+}
+tbody tr:last-child td {
+border-bottom: 0;
+}
+tbody tr:nth-child(even) {
+background: var(--stripe);
+}
+tbody tr:hover,tbody tr:focus-within {
+background: var(--hover);
+}
+#items :is(td,th):first-child,#items :is(th,td):last-child {
+text-align: center;
+}
+#items td:first-child {
+color: var(--dim);
+font-size: 12.5px;
+}
+#items td:nth-child(2) {
+font-size: 13px;
+white-space: nowrap;
+}
+#items td:nth-child(3) {
+color: var(--ink);
+font-weight: 600;
+word-break: normal;
+}
+#items td:nth-child(4) {
+color: var(--ink);
+}
+#items td:nth-child(5),#items td:nth-child(6),#items td:nth-child(10) {
+font-size: 13px;
+}
+#items td:nth-child(6),#items td:nth-child(8),#items td:nth-child(9),#items td:nth-child(11) {
+white-space: nowrap;
+}
+#items :is(td,th):nth-child(7) {
+text-align: right;
+padding-right: 17px;
+}
+#items td:nth-child(8),#items td:nth-child(9) {
+font-size: 13px;
+}
+#items td:nth-child(10) {
+word-break: normal;
+}
+#items td:nth-child(11) svg {
+width: 12px;
+height: 12px;
+vertical-align: -1px;
+margin-left: 3px;
+}
+#items td a {
+font-size: 13px;
+}
+tr .dash {
+color: var(--dim);
+}
+.money {
+color: var(--active);
+font-size: 14px;
+font-weight: 680;
+white-space: nowrap;
+letter-spacing: .005em;
+}
+.money .unit {
+font-size: 13px;
+font-weight: 600;
+}
+[data-tip] {
+cursor: help;
+text-align: inherit;
+}
+[data-tip]:hover,[data-tip]:focus-visible {
+color: var(--active);
+text-decoration: underline dotted;
+text-underline-offset: 4px;
+}
+.signal {
+display: inline-flex;
+align-items: center;
+gap: 4px;
+color: var(--dim);
+font-size: 13px;
+white-space: nowrap;
+}
+.signal svg {
+width: 14px;
+height: 14px;
+}
+.signal.ok {
+color: var(--good);
+font-weight: 600;
+}
+#tip {
+position: fixed;
+z-index: 20;
+background: var(--ink);
+color: var(--surface);
+line-height: 1.65;
+max-width: min(353px,calc(100vw - 24px));
+font-size: 13px;
+padding: 10px 13px;
+box-shadow: 0 5px 20px #02061733;
+border-radius: 7px;
+border: 1px solid #ffffff24;
+pointer-events: none;
+white-space: pre-line;
+overflow-wrap: anywhere;
+}
+#empty {
+text-align: center;
+margin: 60px 0;
+color: var(--dim);
+}
+#empty button {
+color: var(--active);
+}
+.notes {
+border-top: 1px solid var(--line);
+margin-top: 24px;
+padding-top: 20px;
+color: var(--secondary);
+}
+.notes h2,summary {
+color: var(--ink);
+font-size: 18px;
+font-weight: 650;
+line-height: 1.5;
+}
+.notes h3 {
+font-size: 14px;
+color: var(--ink);
+margin-bottom: 4px;
+font-weight: 600;
+}
+.notes ul {
+padding-left: 20px;
+margin-top: 9px;
+}
+.notes li {
+margin: 6px 0;
+line-height: 1.72;
+}
+.notes li::marker {
+color: var(--active);
+}
+summary {
+list-style: none;
+display: flex;
+align-items: center;
+gap: 12px;
+cursor: pointer;
+}
+summary::-webkit-details-marker {
+display: none;
+}
+summary span {
+font-size: 13px;
+font-weight: 500;
+color: var(--dim);
+}
+summary svg {
+margin-left: auto;
+width: 19px;
+height: 19px;
+}
+details[open] summary svg {
+transform: rotate(180deg);
+}
+#watch p {
+margin: 10px 0 14px;
+}
+.archive {
+max-height: 58vh;
+}
+.archive table {
+min-width: 850px;
+}
+.archive :is(th,td) {
+padding-inline: 18px;
+}
+.archive :is(th,td):is(:nth-child(2),:nth-child(3)) {
+text-align: right;
+}
+.footgrid {
+display: grid;
+grid-template-columns: 1fr 1fr 1fr;
+gap: 3.5%;
+margin-top: 13px;
+font-size: 13.5px;
+}
+.sources {
+border-top: 1px solid var(--line);
+gap: 8px 18px;
+flex-wrap: wrap;
+padding-top: 14px;
+margin-top: 18px;
+font-size: 13px;
+}
+@media (min-width:1400px) {
+main {
+width: calc(100% - 80px);
+}
+}
+@media (max-width:1450px) {
+.bar {
+gap: 12px;
+}
+.tools {
+gap: 7px;
+}
+select {
+width: 128px;
+}
+select#status {
+width: 107px;
+}
+.summary span+span:before {
+margin-left: 10px;
+margin-right: 7px;
+}
+#items :is(td,th) {
+padding-inline: 8px;
+}
+#items :is(td,th):nth-child(7) {
+padding-right: 11px;
+}
+#items td:nth-child(2) {
+font-size: 12.5px;
+}
+.category {
+width: 8.2%;
+}
+.time {
+width: 9.9%;
+}
+.ref {
+width: 5%;
+}
+.liq {
+width: 6.1%;
+}
+}
+@media (max-width:1330px) {
+main {
+width: calc(100% - 32px);
+padding-top: 18px;
+}
+header {
+gap: 8px 10px;
+margin-bottom: 14px;
+}
+.summary {
+font-size: 12.5px;
+}
+.fx {
+gap: 6px;
+font-size: 12.5px;
+}
+.search {
+max-width: 275px;
+}
+.bar {
+gap: 10px;
+}
+.picker {
+gap: 6px;
+}
+#items td,#items th {
+font-size: 13px;
+padding-inline: 7px;
+}
+#items td:nth-child(2),#items td:nth-child(8) {
+font-size: 12.5px;
+}
+#items :is(td,th):nth-child(7) {
+padding-right: 8px;
+}
+.category {
+width: 8.5%;
+}
+.price {
+width: 8.5%;
+}
+.time {
+width: 10.2%;
+}
+.ref {
+width: 5.3%;
+}
+}
+@media (max-width:1225px) {
+#items {
+min-width: 0;
+}
+#items td,#items th {
+font-size: 12.5px;
+padding-inline: 5px;
+}
+#items :is(td,th):nth-child(7) {
+padding-right: 6px;
+}
+.rank {
+width: 32px;
+}
+.category {
+width: 92px;
+}
+.ename {
+width: 16%;
+}
+.zname {
+width: 11.3%;
+}
+.base {
+width: 9.5%;
+}
+.price {
+width: 84px;
+}
+.time {
+width: 104px;
+}
+.variant {
+width: 52px;
+}
+.liq {
+width: 72px;
+}
+.ref {
+width: 54px;
+}
+.money {
+font-size: 13px;
+}
+.signal {
+font-size: 12.5px;
+}
+.search {
+min-width: 180px;
+max-width: 245px;
+}
+}
+@media (max-width:1150px) {
+header {
+align-items: flex-start;
+flex-direction: column;
+}
+.bar {
+flex-wrap: wrap;
+justify-content: space-between;
+}
+.tools {
+flex: 1 0 100%;
+}
+.search {
+max-width: none;
+}
+.frame {
+max-height: 72vh;
+}
+.footgrid {
+grid-template-columns: 1fr;
+gap: 12px;
+}
+}
+@media (max-width:780px) {
+main {
+width: calc(100% - 24px);
+padding-top: 15px;
+}
+.summary {
+display: grid;
+grid-template-columns: auto auto;
+column-gap: 12px;
+row-gap: 5px;
+white-space: normal;
+}
+.summary span+span:before {
+display: none;
+}
+.bar {
+gap: 10px;
+font-size: 13px;
+}
+.tools {
+flex-wrap: wrap;
+gap: 7px;
+}
+.search {
+flex: 1 0 100%;
+}
+.picker {
+margin-left: auto;
+}
+.fx {
+display: flex;
+gap: 8px;
+font-size: 13px;
+}
+.notes {
+font-size: 13px;
+margin-top: 17px;
+padding-top: 14px;
+}
+.frame {
+max-height: 65vh;
+}
+h1 {
+font-size: 19px;
+}
+}
+@media (max-width:920px) {
+.summary {
+font-size: 12px;
+display: flex;
+gap: 3px 12px;
+}
+.summary span:nth-child(-n+2) {
+flex: 1 0 100%;
+}
+.summary span {
+margin: 0;
+gap: 2px;
+}
+#count {
+margin-left: auto;
+}
+#items {
+display: block;
+min-width: 0;
+}
+#items thead {
+display: block;
+position: sticky;
+top: 0;
+z-index: 3;
+background: var(--head);
+}
+#items tbody {
+display: block;
+}
+#items tr {
+display: grid;
+grid-template-columns: 1.35fr 1fr 80px;
+align-items: center;
+padding: 0 7px;
+border-bottom: 1px solid var(--line);
+}
+#items tr:last-child {
+border: 0;
+}
+#items th,#items td {
+display: none;
+border: 0;
+position: static;
+white-space: normal;
+padding: 6px 4px;
+font-size: 12.5px;
+}
+#items th {
+height: auto;
+padding-block: 2px;
+}
+#items :is(td,th):is(:nth-child(3),:nth-child(4),:nth-child(7)) {
+display: block;
+}
+#items :is(td,th):nth-child(3) {
+grid-column: 1;
+grid-row: 1;
+}
+#items :is(td,th):nth-child(4) {
+grid-column: 2;
+grid-row: 1;
+}
+#items :is(td,th):nth-child(7) {
+grid-column: 3;
+grid-row: 1;
+padding-right: 2px;
+line-height: 1.4;
+}
+.money,.money .unit {
+font-size: 12px;
+}
+#items td:nth-child(2) {
+display: block;
+grid-column: 1;
+grid-row: 2;
+color: var(--dim);
+font-size: 11px;
+padding-top: 0;
+}
+#items td:nth-child(2):before {
+content: attr(data-number) ' · ';
+}
+#items td:nth-child(10) {
+display: block;
+grid-column: 2/-1;
+grid-row: 2;
+font-size: 11px;
+padding-top: 0;
+text-align: right;
+overflow: hidden;
+text-overflow: ellipsis;
+white-space: nowrap;
+}
+#items td:nth-child(3) .toggle-row {
+display: inline-flex;
+align-items: center;
+text-align: left;
+gap: 3px;
+font-weight: 600;
+max-width: 100%;
+}
+.toggle-row svg {
+width: 12px;
+color: var(--active);
+}
+tr.expanded .toggle-row svg {
+transform: rotate(180deg);
+}
+#items tr.expanded td:is(:nth-child(5),:nth-child(6),:nth-child(8),:nth-child(9),:nth-child(11)) {
+grid-column: 1/-1;
+display: flex;
+gap: 9px;
+font-size: 12px;
+padding-block: 4px;
+white-space: normal;
+}
+#items tr.expanded td:nth-child(10) {
+grid-column: 1/-1;
+grid-row: auto;
+white-space: normal;
+text-align: left;
+display: flex;
+font-size: 12px;
+padding-top: 4px;
+gap: 9px;
+}
+#items tr.expanded td:nth-child(2) {
+grid-column: 1/-1;
+}
+#items tr.expanded td[data-label]:before {
+content: attr(data-label);
+min-width: 74px;
+color: var(--dim);
+text-align: left;
+}
+#items tr.expanded td:last-child {
+padding-bottom: 10px;
+}
+}
+@media (min-width:921px) {
+.toggle-row {
+display: none;
+}
+.plain {
+display: inline;
+}
+}
+@media (max-width:920px) {
+.plain {
+display: none;
+}
+.search {
+max-width: none;
+}
+}
+@media (min-width:641px) and (max-width:920px) {
+.summary {
+gap: 5px 16px;
+}
+.summary span:nth-child(-n+2) {
+flex: initial;
+}
+#items tr {
+grid-template-columns: 86px 1.35fr 1fr 85px 115px;
+}
+#items :is(td,th):nth-child(2) {
+display: block;
+grid-column: 1;
+grid-row: 1;
+font-size: 12px;
+padding: 6px 3px;
+}
+#items td:nth-child(2):before {
+display: none;
+}
+#items :is(td,th):nth-child(3) {
+grid-column: 2;
+grid-row: 1;
+}
+#items :is(td,th):nth-child(4) {
+grid-column: 3;
+grid-row: 1;
+}
+#items :is(td,th):nth-child(7) {
+grid-column: 4;
+grid-row: 1;
+padding-right: 10px;
+}
+#items :is(td,th):nth-child(8) {
+display: block;
+grid-column: 5;
+grid-row: 1;
+white-space: nowrap;
+}
+#items tr.expanded td:nth-child(8) {
+grid-column: 5;
+grid-row: 1;
+}
+#items tr.expanded td:nth-child(2) {
+grid-column: 1;
+grid-row: 1;
+}
+#items tr.expanded td:nth-child(8):before {
+display: none;
+}
+#items td:nth-child(10) {
+display: none;
+}
+#items tr.expanded td:nth-child(10) {
+grid-column: 1/-1;
+grid-row: auto;
+}
+}
+@media (max-width:460px) {
+.fx span {
+display: none;
+}
+.fx {
+font-size: 12px;
+gap: 5px;
+letter-spacing: -.02em;
+}
+.trigger {
+padding: 0 8px;
+gap: 6px;
+}
+#mode {
+gap: 3px;
+}
+.picker {
+gap: 5px;
+}
+.bar {
+gap: 7px;
+}
+}
+@media (max-width:370px) {
+.fx {
+font-size: 11.5px;
+gap: 3px;
+}
+.bar {
+gap: 6px;
+}
+.trigger {
+padding: 0 7px;
+}
+.mode-icon {
+width: 16px;
+}
+}
+@media (max-width:390px) {
+.search input {
+font-size: 13px;
+}
+select {
+width: 116px;
+padding-left: 7px;
+}
+select#status {
+width: 105px;
+}
+h1 {
+font-size: 17px;
+}
+}
+@media print {
+@page {
+size: A3 landscape;
+margin: 8mm;
+}
+:root:root:root {
+color-scheme: light;
+--ink: #111;
+--surface: #fff;
+--paper: #fff;
+--rule: #ddd;
+--line: #bbb;
+--secondary: #222;
+--dim: #444;
+--active: #16437e;
+--stripe: #fff;
+--head: #eee;
+--head-ink: #111;
+--sort-ink: #111;
+--sort-bg: #ddd;
+--good: #163;
+}
+.tools,.picker,#tip,.toggle-row {
+display: none !important;
+}
+main {
+max-width: none;
+width: 100%;
+padding: 0;
+}
+.frame {
+overflow: visible;
+max-height: none;
+border: none;
+box-shadow: none;
+}
+th {
+position: static;
+}
+tr {
+break-inside: avoid;
+}
+#items {
+min-width: 0;
+}
+}
+@property --tw-font-weight {
+syntax: "*";
+inherits: false;
+}
+@layer properties {
+@supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+*, ::before, ::after, ::backdrop {
+--tw-font-weight: initial;
+}
+}
+}
+
+/*! MIT License
+
+Copyright (c) Tailwind Labs, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE. */#items td a.db-item{color:inherit;font-size:inherit}
+#items td a.db-item:is(:hover,:focus-visible){color:var(--active);text-decoration:underline;text-underline-offset:3px}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="sprites">
+ <symbol id="screen" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13.5" rx="2"/><path d="M12 17.5V21m-4 0h8"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+ <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+ <symbol id="moon" viewBox="0 0 24 24"><path d="M20.7 13.8A9 9 0 0 1 10.2 3.3a9 9 0 1 0 10.5 10.5Z"/></symbol>
+ <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5"/></symbol>
+ <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="link" viewBox="0 0 24 24"><path d="M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5M14 3h7v7m0-7L10 14"/></symbol>
+ <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.8"/></symbol>
+ <symbol id="sort" viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></symbol>
+ <symbol id="both" viewBox="0 0 24 24"><path d="m7 9 5-5 5 5M7 15l5 5 5-5"/></symbol>
+</svg>
+<main id="report">
+ <header>
+  <h1><span>PoE2</span> 国际服赛季高价值物品与获取方式</h1>
+  <div class="summary">
+   <span>Conquerors of Wraeclast <b>普通赛季</b></span>
+   <span>2026-12-27 <b>北京</b></span>
+   <span>单价超过 <strong>50 e</strong></span>
+   <span><strong>95 件</strong>（传奇 95，非传奇 0）</span>
+  </div>
+  <nav class="sources" aria-label="日档"><a href="../">最新日报与历史日期</a></nav>
+ </header>
+ <div class="bar">
+  <div class="tools">
+   <label class="search"><svg aria-hidden="true"><use href="#search"/></svg><input type="search" id="q" aria-label="搜索物品" placeholder="搜索英文名、繁中名、底材或来源" autocomplete="off"></label>
+   <label class="select"><select id="cat" aria-label="筛选物品类别"><option value="">全部类别</option></select><svg aria-hidden="true"><use href="#chevron"/></svg></label>
+   <label class="select"><select id="status" aria-label="筛选流动性或单价来源"><option value="">全部状态</option><optgroup label="流动性"><option value="trade">有成交</option><option value="unknown">成交未知</option><option value="none">未见成交</option></optgroup><optgroup label="单价来源"><option value="estimate">估价</option><option value="hourly">成交均价</option></optgroup></select><svg aria-hidden="true"><use href="#chevron"/></svg></label>
+   <output id="count" aria-live="polite">95 / 95</output>
+  </div>
+  <div class="fx" aria-label="汇率，1 神圣石等于 366.69 崇高石，1 混沌石等于 — 崇高石"><span>汇率</span> <strong>1 d = 366.69 e</strong><i>·</i><strong>1 c = — e</strong></div>
+  <div class="picker" role="group" aria-label="外观">
+   <div class="choice">
+    <button type="button" class="trigger" id="palette" aria-haspopup="menu" aria-controls="palette-list" aria-expanded="false" aria-label="配色方案，松石绿" title="配色方案"><i class="swatch" aria-hidden="true"></i><span id="palette-name">松石绿</span><svg class="caret" aria-hidden="true"><use href="#chevron"/></svg></button>
+    <div id="palette-list" class="menu" role="menu" aria-label="配色方案" hidden>
+     <button type="button" role="menuitemradio" aria-checked="true" tabindex="-1" data-value="teal"><i aria-hidden="true" class="swatch"></i>松石绿<svg aria-hidden="true" class="check"><use href="#check"/></svg></button>
+     <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-value="blue"><i aria-hidden="true" class="swatch"></i>经典蓝<svg aria-hidden="true" class="check"><use href="#check"/></svg></button>
+     <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-value="amber"><i aria-hidden="true" class="swatch"></i>琥珀金<svg aria-hidden="true" class="check"><use href="#check"/></svg></button>
+    </div>
+   </div>
+   <div class="choice">
+    <button type="button" class="trigger" id="mode" aria-haspopup="menu" aria-controls="mode-list" aria-expanded="false" aria-label="明暗模式，跟随系统" title="明暗模式"><svg aria-hidden="true" class="mode-icon"><use id="mode-glyph" href="#sun"/></svg><svg class="caret" aria-hidden="true"><use href="#chevron"/></svg></button>
+    <div id="mode-list" class="menu" role="menu" aria-label="明暗模式" hidden>
+     <button type="button" role="menuitemradio" aria-checked="true" tabindex="-1" data-value="system"><svg aria-hidden="true"><use href="#screen"/></svg>跟随系统<svg aria-hidden="true" class="check"><use href="#check"/></svg></button>
+     <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-value="light"><svg aria-hidden="true"><use href="#sun"/></svg>浅色<svg aria-hidden="true" class="check"><use href="#check"/></svg></button>
+     <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-value="dark"><svg aria-hidden="true"><use href="#moon"/></svg>深色<svg aria-hidden="true" class="check"><use href="#check"/></svg></button>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="frame" id="results" tabindex="0" role="region" aria-label="单价超过 50 e 的物品">
+  <table id="items" aria-label="按单件价格排序的高价值物品">
+   <colgroup><col class="rank"><col class="category"><col class="ename"><col class="zname"><col class="base"><col class="variant"><col class="price"><col class="time"><col class="liq"><col class="gain"><col class="ref"></colgroup>
+   <thead><tr>
+    <th scope="col" data-by="n" aria-sort="none"><button type="button" aria-label="按原排名排序">#</button></th>
+    <th scope="col">类别</th>
+    <th scope="col" data-by="en" aria-sort="none"><button type="button">英文名<svg aria-hidden="true"><use href="#both"/></svg></button></th>
+    <th scope="col" data-by="zh" aria-sort="none"><button type="button">繁中名<svg aria-hidden="true"><use href="#both"/></svg></button></th>
+    <th scope="col">底材</th><th scope="col">变体</th>
+    <th scope="col" data-by="e" aria-sort="descending"><button type="button">单价<svg aria-hidden="true"><use href="#sort"/></svg></button></th>
+    <th scope="col" data-by="t" aria-sort="none"><button type="button">时间（北京）<svg aria-hidden="true"><use href="#both"/></svg></button></th>
+    <th scope="col">流动性</th><th scope="col">获取方式</th><th scope="col">证据</th>
+   </tr></thead>
+   <tbody id="rows"></tbody>
+  </table>
+  <p id="empty" hidden>没有符合条件的物品。<button type="button" id="reset">清空筛选</button></p>
+  <noscript>在浏览器中打开并允许此文件运行脚本，即可离线查看表格。</noscript>
+ </div>
+ <section class="notes" id="guide">
+  <h2>容易漏捡的物品</h2>
+  <ul>
+   <li>本日仅统计传奇。95 件中有 46 件在 Strict 的 Excellent 档之外，另有 13 件不在 Normal 的 Excellent 档。</li>
+  </ul>
+ </section>
+ <details class="notes" id="watch">
+  <summary>待核实或已降价的物品 <span>0 件</span><svg aria-hidden="true"><use href="#chevron"/></svg></summary>
+  <p>观察项用于记录待核状态和过往高价，不参加本期排序或实时报价。</p>
+  <div class="frame archive" tabindex="0" role="region" aria-label="待核实或已降价的物品">
+  <table><thead><tr><th>物品</th><th>当前记录值</th><th>本季最高价（e）</th><th>记录时间（北京）</th><th>未计入原因</th></tr></thead><tbody id="more"></tbody></table>
+  </div>
+ </details>
+ <section class="notes" id="methods">
+  <h2>数据时间与定价说明</h2>
+  <div class="footgrid">
+   <div><p>历史日档仅含传奇。筛选 PoE2Filter 的 523 条物品，剔除 previous 旧价与异常报价，变体栏为 Strict 与 Normal 分档。</p></div><div><p>数据于 12 月 25 日导入，12 月 26 日汇率为 1 d = 366.69 e。报价以未鉴定挂牌为主。</p></div>
+  </div>
+  <div class="sources"><span>参考资料</span>
+   <a href="https://www.pathofexile.com/developer/docs/reference">官方交易所</a>
+
+   <a href="https://repoe-fork.github.io/poe2/">RePoE 英文目录</a>
+   <a href="https://repoe-fork.github.io/poe2/Traditional%20Chinese/">RePoE 繁中目录</a>
+   <a href="https://poe.ninja/poe2/economy">poe.ninja</a>
+   <a href="https://poe2filter.com/tier-list/uniques">PoE2Filter 传奇</a>
+   <a href="https://poe2filter.com/tier-list/currency">通货</a>
+   <a href="https://poe2filter.com/tier-list/items">其他物品</a>
+   <a href="https://poe2db.tw/us/Unique_item">PoE2DB 传奇</a>
+
+   <a href="https://poe2db.tw/us/Currency_Exchange">PoE2DB 交易目录</a>
+  </div>
+ </section>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<script id="data" type="application/json">[[{"zh":"時空之物","baseZh":"絲質之袍","alias":"","dbPath":"Temporalis","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 1558.61 D","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"絲克瑪試煉","method":"絲克瑪試煉 · 80 级以上，放入「終焉烈焰」，以 1 点最大荣誉通关并击败澤洛克。","en":"Temporalis","cat":"传奇","base":"Silk Robe","e":571526.7,"url":"https://poe2db.tw/tw/The_Last_Flame","n":1},{"zh":"終焉烈焰","baseZh":"香爐聖物","alias":"","dbPath":"The_Last_Flame","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 988.99 D","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"絲克瑪試煉","method":"絲克瑪試煉 · 第四层最终首领「時空之靈．澤洛克」（Zarokh）。","en":"The Last Flame","cat":"传奇","base":"Incense Relic","e":362652.74,"url":"https://exilescope.com/uniques/the-last-flame/","n":2},{"zh":"嗓音","baseZh":"藍寶石","alias":"","dbPath":"Voices","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 735.57 D","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"譫妄","method":"譫妄 · 幻像異界（Simulacrum）奖励。鉴定后看珠宝插槽数。","en":"Voices","cat":"传奇","base":"Sapphire (Corrupted)","e":269726.16,"url":"https://poe2dictionary.com/uniques/voices/","n":3},{"zh":"魔血","baseZh":"實用腰帶","alias":"","dbPath":"Mageblood","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 375.39 D","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"世界掉落","method":"世界掉落 · 可在多个区域随机掉落，未指定首领。","en":"Mageblood","cat":"传奇","base":"Utility Belt","e":137651.76,"url":"https://exilescope.com/uniques/mageblood/","n":4},{"zh":"獵首","baseZh":"重革腰帶","alias":"","dbPath":"Headhunter","v":"Potential / Potential","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 235.89 D","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"世界掉落","method":"世界掉落 · 同底材还有 Zerphi’s Genesis（14.17 ex）和 Waistgate（固定 1 ex）。","en":"Headhunter","cat":"传奇","base":"Heavy Belt","e":86498.5,"url":"https://exilescope.com/uniques/headhunter/","n":5},{"zh":"符文探求者之喚","baseZh":"符文尖叉","alias":"","dbPath":"Runeseekers_Call","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 209.02 D","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"任务兑换","method":"任务兑换 · 将「注能魔力符文」交给法羅（Farrow）。","en":"Runeseeker's Call","cat":"传奇","base":"Runic Fork","e":76645.54,"url":"https://mobalytics.gg/poe-2/profile/dreamcore/guides/poe-2-how-to-craft-runeseeker-s-call?_lang=en_us","n":6},{"zh":"儀式通道","baseZh":"黃金護符","alias":"","dbPath":"Rite_of_Passage","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 114.33 D","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"阿茲莫里魂靈","method":"阿茲莫里魂靈 · 击杀被魂灵附身的怪物。","en":"Rite of Passage","cat":"传奇","base":"Golden Charm","e":41923.67,"url":"https://exilescope.com/uniques/rite-of-passage/","n":7},{"zh":"卡蘭德之觸","baseZh":"戒指","alias":"","dbPath":"Kalandras_Touch","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 43.97 D","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"世界掉落","method":"世界掉落 · 可在多个区域随机掉落，未指定首领。","en":"Kalandra's Touch","cat":"传奇","base":"Ring (Mirrored)","e":16123.36,"url":"https://exilescope.com/uniques/kalandras-touch/","n":8},{"zh":"幻夢者之掌","baseZh":"神殿權杖","alias":"","dbPath":"Palm_of_the_Dreamer","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 42.99 D","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"腐化转化","method":"腐化转化 · 用瓦爾寶珠腐化任一种「引導之掌」，有低概率转化。","en":"Palm of the Dreamer","cat":"传奇","base":"Shrine Sceptre (Corrupted)","e":15764.0,"url":"https://exilescope.com/uniques/palm-of-the-dreamer/","n":9},{"zh":"力抗黑暗","baseZh":"時迭鑽石","alias":"","dbPath":"Against_the_Darkness","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 42.27 D","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"絲克瑪試煉","method":"絲克瑪試煉 · 放入「絕望的同盟」，击败强化后的澤洛克。","en":"Against the Darkness","cat":"传奇","base":"Time-Lost Diamond","e":15499.99,"url":"https://poe2db.tw/tw/The_Desperate_Alliance","n":10},{"zh":"主宰之觸","baseZh":"解脫纏帶","alias":"","dbPath":"The_Masters_Reach","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 37.2 D","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"深淵","method":"深淵 · 骷髏馬克的容器（Vessel of Kulemak），需由巫妖完全强化。","en":"The Master's Reach","cat":"传奇","base":"Tethering Bands","e":13640.87,"url":"https://poe2db.tw/tw/The_Masters_Reach","n":11},{"zh":"巨光譜","baseZh":"紅寶石","alias":"","dbPath":"Grand_Spectrum","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 33.82 D","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"絲克瑪試煉","method":"絲克瑪試煉 · 在试炼宝库开启 Gold Spectrum Cache（金色光谱宝箱）。","en":"Grand Spectrum","cat":"传奇","base":"Ruby","e":12401.46,"url":"https://exilescope.com/uniques/grand-spectrum/","n":12},{"zh":"血肉坩堝","baseZh":"鑽石","alias":"","dbPath":"Flesh_Crucible","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 32.97 D","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"瓦爾神殿","method":"瓦爾神殿 · 击败红女王阿茲里（Atziri）后，检查宝库奖励。","en":"Flesh Crucible","cat":"传奇","base":"Diamond (Corrupted)","e":12089.77,"url":"https://exilescope.com/uniques/flesh-crucible/","n":13},{"zh":"蒼白君主的號令","baseZh":"鑽石","alias":"","dbPath":"Pale_Sovereigns_Demand","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 27.06 D","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"征服者","method":"征服者 · 塞拉斯之主．瑟薇拉（Sevira, Sovereign of Silas）","en":"Pale Sovereign's Demand","cat":"传奇","base":"Diamond","e":9922.63,"url":"https://exilescope.com/uniques/pale-sovereigns-demand/","n":14},{"zh":"殞落之形","baseZh":"分層鎖甲","alias":"","dbPath":"The_Fallen_Formation","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 24.52 D","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"征服者","method":"征服者 · 拉斯米爾城堡 · 埃爾德拉（Eldra）。有玩家实测，未确认独占。","en":"The Fallen Formation","cat":"传奇","base":"Lamellar Mail","e":8991.24,"url":"https://www.reddit.com/r/PathOfExile2/comments/1ym3dm1/the_fallen_formation_boss_drop_location/","n":15},{"zh":"朝氣之靈","baseZh":"鑽石","alias":"","dbPath":"The_Adorned","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 20.29 D","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"混沌試煉","method":"混沌試煉 · 最终首领「試煉大師」（The Trialmaster）","en":"The Adorned","cat":"传奇","base":"Diamond (Corrupted)","e":7440.14,"url":"https://exilescope.com/uniques/the-adorned/","n":16},{"zh":"巨光譜","baseZh":"藍寶石","alias":"","dbPath":"Grand_Spectrum","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 11.84 D","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"絲克瑪試煉","method":"絲克瑪試煉 · 在试炼宝库开启 Gold Spectrum Cache（金色光谱宝箱）。","en":"Grand Spectrum","cat":"传奇","base":"Sapphire","e":4341.61,"url":"https://exilescope.com/uniques/grand-spectrum/","n":17},{"zh":"不敗亡者","baseZh":"宏偉華服","alias":"","dbPath":"Morior_Invictus","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 9.08 D","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"燃燒豐碑","method":"燃燒豐碑 · 灰燼仲裁者（The Arbiter of Ash）","en":"Morior Invictus","cat":"传奇","base":"Grand Regalia","e":3329.55,"url":"https://exilescope.com/uniques/morior-invictus/","n":18},{"zh":"謎容","baseZh":"部落之面","alias":"","dbPath":"The_Vertex","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 8.68 D","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"世界掉落","method":"世界掉落 · 可在多个区域随机掉落，未指定首领。","en":"The Vertex","cat":"传奇","base":"Tribal Mask","e":3182.87,"url":"https://exilescope.com/uniques/the-vertex/","n":19},{"zh":"信仰棱鏡","baseZh":"鑽石","alias":"","dbPath":"Prism_of_Belief","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 6.87 D","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"燃燒豐碑","method":"燃燒豐碑 · 灰燼仲裁者（The Arbiter of Ash）","en":"Prism of Belief","cat":"传奇","base":"Diamond (Corrupted)","e":2519.16,"url":"https://exilescope.com/uniques/prism-of-belief/","n":20},{"zh":"漂泊旅者","baseZh":"皮革背心","alias":"","dbPath":"The_Wanderer","v":"Potential / Potential","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 6.76 D","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"世界掉落","method":"世界掉落 · 可在多个区域随机掉落，未指定首领。","en":"The Wanderer","cat":"传奇","base":"Leather Vest","e":2478.82,"url":"https://exilescope.com/uniques/the-wanderer/","n":21},{"zh":"偉大計劃","baseZh":"輻照碑牌","alias":"","dbPath":"The_Grand_Project","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 5.92 D","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"世界掉落","method":"世界掉落 · 可在多个区域随机掉落，未指定首领。","en":"The Grand Project","cat":"传奇","base":"Irradiated Tablet","e":2170.8,"url":"https://exilescope.com/uniques/the-grand-project/","n":22},{"zh":"艾許特拉之路","baseZh":"戒指","alias":"","dbPath":"Eshteras_Path","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 5.91 D","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"絲克瑪試煉","method":"絲克瑪試煉 · 放入「領袖的重擔」，击败澤洛克。三种戒指随机出一种。","en":"Eshtera's Path","cat":"传奇","base":"Ring","e":2167.14,"url":"https://poe2db.tw/tw/The_Burden_of_Leadership","n":23},{"zh":"薩弗林的決心","baseZh":"戒指","alias":"","dbPath":"Safrins_Resolve","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 5.89 D","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"絲克瑪試煉","method":"絲克瑪試煉 · 放入「領袖的重擔」，击败澤洛克。三种戒指随机出一种。","en":"Safrin's Resolve","cat":"传奇","base":"Ring","e":2159.8,"url":"https://poe2db.tw/tw/The_Burden_of_Leadership","n":24},{"zh":"務實主義","baseZh":"聖賢重鎧","alias":"","dbPath":"Pragmatism","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 5.61 D","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"祭祀","method":"祭祀 · 無量困境 · 迷霧之王（The King in the Mists）","en":"Pragmatism","cat":"传奇","base":"Maji Platemail","e":2057.13,"url":"https://exilescope.com/uniques/pragmatism/","n":25},{"zh":"畸變星穹","baseZh":"怪異攻城錘","alias":"","dbPath":"Twisted_Empyrean","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 4.23 D","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"死境探險","method":"死境探險 · 金司馬區廢墟 · 異變體（The Aberration）","en":"Twisted Empyrean","cat":"传奇","base":"Aberrant Sledge","e":1551.1,"url":"https://exilescope.com/uniques/twisted-empyrean/","n":26},{"zh":"貝爾蒙德之災","baseZh":"羽翼匕首","alias":"","dbPath":"Belmunds_Bane","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 4.23 D","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"征服者","method":"征服者 · 塞拉斯之主．瑟薇拉（Sevira, Sovereign of Silas）","en":"Belmund's Bane","cat":"传奇","base":"Winged Dagger","e":1551.1,"url":"https://exilescope.com/uniques/belmunds-bane/","n":27},{"zh":"巨光譜","baseZh":"綠寶石","alias":"","dbPath":"Grand_Spectrum","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 4.23 D","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"絲克瑪試煉","method":"絲克瑪試煉 · 在试炼宝库开启 Gold Spectrum Cache（金色光谱宝箱）。","en":"Grand Spectrum","cat":"传奇","base":"Emerald","e":1551.1,"url":"https://exilescope.com/uniques/grand-spectrum/","n":28},{"zh":"爆發腐蝕","baseZh":"潛能之戒","alias":"","dbPath":"Bursting_Decay","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 4.17 D","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"腐化聖域","method":"腐化聖域 · 蒼白天使（The Pale Angel）","en":"Bursting Decay","cat":"传奇","base":"Unset Ring","e":1529.1,"url":"https://exilescope.com/uniques/bursting-decay/","n":29},{"zh":"怨恨鍛造","baseZh":"鑄模長手套","alias":"","dbPath":"Hateforge","v":"Potential / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 3.38 D","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"混沌試煉","method":"混沌試煉 · 最终首领「試煉大師」（The Trialmaster）","en":"Hateforge","cat":"传奇","base":"Moulded Mitts","e":1239.41,"url":"https://exilescope.com/uniques/hateforge/","n":30},{"zh":"誠","baseZh":"詛咒之刃","alias":"","dbPath":"Makoto","v":"Other / Other","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 3.25 D","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"特殊配方","method":"特殊配方 · 在靜謐聖所用「長卷」（Hiltless）攻击雕像，在隐藏工作台献祭该剑。","en":"Makoto","cat":"传奇","base":"Cursed Blade","e":1191.74,"url":"https://exilescope.com/uniques/makoto/","n":31},{"zh":"沙瀑面紗","baseZh":"鎖鍊頭冠","alias":"","dbPath":"Sandstorm_Visage","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 3.07 D","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"絲克瑪試煉","method":"絲克瑪試煉 · 放入「流轉的季節」，击败澤洛克。","en":"Sandstorm Visage","cat":"传奇","base":"Chain Tiara","e":1125.74,"url":"https://poe2db.tw/tw/The_Changing_Seasons","n":32},{"zh":"艾格納","baseZh":"吸血長劍","alias":"","dbPath":"Agnar","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 2.89 D","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"疑似世界掉落","method":"疑似世界掉落 · 资料对掉落限制说法不一，未确认专属首领。","en":"Agnar","cat":"传奇","base":"Vampiric Longsword","e":1059.73,"url":"https://exilescope.com/uniques/agnar/","n":33},{"zh":"從無到有","baseZh":"鑽石","alias":"","dbPath":"From_Nothing","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 2.68 D","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"祭祀","method":"祭祀 · 無量困境 · 迷霧之王（The King in the Mists）","en":"From Nothing","cat":"传奇","base":"Diamond (Corrupted)","e":982.73,"url":"https://exilescope.com/uniques/from-nothing/","n":34},{"zh":"絕望的同盟","baseZh":"器皿聖物","alias":"","dbPath":"The_Desperate_Alliance","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 2.54 D","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"絲克瑪試煉","method":"絲克瑪試煉 · 第四层最终首领「時空之靈．澤洛克」（Zarokh）。","en":"The Desperate Alliance","cat":"传奇","base":"Vase Relic","e":931.39,"url":"https://exilescope.com/uniques/the-desperate-alliance/","n":35},{"zh":"元素之章","baseZh":"三相戒指","alias":"","dbPath":"The_Taming","v":"Other / Other","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 2.54 D","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"特殊配方","method":"特殊配方 · 在阿茲莫里山脈隐藏洞穴的祭坛，用三种貝雷克双玉戒指合成。","en":"The Taming","cat":"传奇","base":"Prismatic Ring","e":931.39,"url":"https://exilescope.com/uniques/the-taming/","n":36},{"zh":"天堂異象","baseZh":"輻照碑牌","alias":"","dbPath":"Visions_of_Paradise","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 2.17 D","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"世界掉落","method":"世界掉落 · 可在多个区域随机掉落，未指定首领。","en":"Visions of Paradise","cat":"传奇","base":"Irradiated Tablet","e":795.72,"url":"https://exilescope.com/uniques/visions-of-paradise/","n":37},{"zh":"均衡之符","baseZh":"恆星項鍊","alias":"","dbPath":"Astramentis","v":"Potential / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 1.84 D","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"世界掉落","method":"世界掉落 · 可在多个区域随机掉落，未指定首领。","en":"Astramentis","cat":"传奇","base":"Stellar Amulet","e":674.71,"url":"https://exilescope.com/uniques/astramentis/","n":38},{"zh":"受控的蛻變","baseZh":"鑽石","alias":"","dbPath":"Controlled_Metamorphosis","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 1.81 D","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"裂痕","method":"裂痕 · 扭曲領域 · 萬眾歸一．烈許（Xesht）","en":"Controlled Metamorphosis","cat":"传奇","base":"Diamond","e":663.71,"url":"https://exilescope.com/uniques/controlled-metamorphosis/","n":39},{"zh":"仁","baseZh":"指揮官劍","alias":"","dbPath":"Benevolence","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 1.77 D","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"世界掉落","method":"世界掉落 · 可在多个区域随机掉落，未指定首领。","en":"Benevolence","cat":"传奇","base":"Commander Sword","e":649.04,"url":"https://exilescope.com/uniques/benevolence/","n":40},{"zh":"鮮血搖籃","baseZh":"貧血藥劑","alias":"","dbPath":"Cradle_of_Blood","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 1.66 D","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"征服者","method":"征服者 · 塞拉斯之主．瑟薇拉（Sevira, Sovereign of Silas）","en":"Cradle of Blood","cat":"传奇","base":"Anemic Flask","e":608.71,"url":"https://exilescope.com/uniques/cradle-of-blood/","n":41},{"zh":"斧頭之隕","baseZh":"白銀護符","alias":"","dbPath":"The_Fall_of_the_Axe","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 530.4 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"世界掉落","method":"世界掉落 · 可在多个区域随机掉落，未指定首领。","en":"The Fall of the Axe","cat":"传奇","base":"Silver Charm","e":530.4,"url":"https://exilescope.com/uniques/the-fall-of-the-axe/","n":42},{"zh":"水井之心","baseZh":"鑽石","alias":"","dbPath":"Heart_of_the_Well","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 517.14 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"深淵","method":"深淵 · 深渊遭遇中的 Lichborn Exiles（巫妖流亡者）。","en":"Heart of the Well","cat":"传奇","base":"Diamond","e":517.14,"url":"https://exilescope.com/uniques/heart-of-the-well/","n":43},{"zh":"不朽恨意","baseZh":"永恆珠寶","alias":"","dbPath":"Undying_Hate","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 490.62 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"深淵","method":"深淵 · 骷髏馬克的容器（Vessel of Kulemak）","en":"Undying Hate","cat":"传奇","base":"Timeless Jewel","e":490.62,"url":"https://exilescope.com/uniques/undying-hate/","n":44},{"zh":"受祈聖君","baseZh":"奢華之冠","alias":"","dbPath":"The_Hallowed_Monarch","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 464.1 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"疑似世界掉落","method":"疑似世界掉落 · 资料对掉落限制说法不一，未确认专属首领。","en":"The Hallowed Monarch","cat":"传奇","base":"Lavish Crown","e":464.1,"url":"https://exilescope.com/uniques/the-hallowed-monarch/","n":45},{"zh":"死亡之聲","baseZh":"華麗護手","alias":"","dbPath":"Death_Articulated","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 462.25 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"腐化聖域","method":"腐化聖域 · 疾速之心（The Skittermind）","en":"Death Articulated","cat":"传奇","base":"Ornate Gauntlets","e":462.25,"url":"https://exilescope.com/uniques/death-articulated/","n":46},{"zh":"獻祭之心","baseZh":"神聖法器","alias":"","dbPath":"Rathpith_Globe","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 450.84 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"世界掉落","method":"世界掉落 · 可在多个区域随机掉落，未指定首领。","en":"Rathpith Globe","cat":"传奇","base":"Sacred Focus","e":450.84,"url":"https://exilescope.com/uniques/rathpith-globe/","n":47},{"zh":"扎伊達的長壽","baseZh":"戒指","alias":"","dbPath":"Zaidas_Longevity","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 413.45 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"絲克瑪試煉","method":"絲克瑪試煉 · 放入「領袖的重擔」，击败澤洛克。三种戒指随机出一种。","en":"Zaida's Longevity","cat":"传奇","base":"Ring","e":413.45,"url":"https://poe2db.tw/tw/The_Burden_of_Leadership","n":48},{"zh":"無與倫比","baseZh":"宏偉手鐲","alias":"","dbPath":"Sine_Aequo","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 318.24 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"燃燒豐碑","method":"燃燒豐碑 · 灰燼仲裁者（The Arbiter of Ash）","en":"Sine Aequo","cat":"传奇","base":"Grand Manchettes","e":318.24,"url":"https://exilescope.com/uniques/sine-aequo/","n":49},{"zh":"拉維安加之泉","baseZh":"巨大魔力藥劑","alias":"","dbPath":"Laviangas_Spirits","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 318.24 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"世界掉落","method":"世界掉落 · 可在多个区域随机掉落，未指定首领。","en":"Lavianga's Spirits","cat":"传奇","base":"Gargantuan Mana Flask","e":318.24,"url":"https://exilescope.com/uniques/laviangas-spirits/","n":50},{"zh":"盟誓之跡","baseZh":"羽翼輕鞋","alias":"","dbPath":"Seven-League_Step","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 304.98 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"疑似世界掉落","method":"疑似世界掉落 · 资料对掉落限制说法不一，未确认专属首领。","en":"Seven-League Step","cat":"传奇","base":"Featherweight Boots","e":304.98,"url":"https://exilescope.com/uniques/seven-league-step/","n":51},{"zh":"史瓦林","baseZh":"磨煉塔盾","alias":"","dbPath":"Svalinn","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 225.42 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"死境探險","method":"死境探險 · 幽隱島嶼 · 墮落起源．奧爾羅斯（Olroth）","en":"Svalinn","cat":"传奇","base":"Crucible Tower Shield","e":225.42,"url":"https://exilescope.com/uniques/svalinn/","n":52},{"zh":"鐵握","baseZh":"騎士護甲","alias":"","dbPath":"Irongrasp","v":"Potential / Potential","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 225.42 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"世界掉落","method":"世界掉落 · 可在多个区域随机掉落，未指定首领。","en":"Irongrasp","cat":"传奇","base":"Knight Armour","e":225.42,"url":"https://exilescope.com/uniques/irongrasp/","n":53},{"zh":"岡姆的壯志","baseZh":"征服者鎧甲","alias":"","dbPath":"Kaoms_Heart","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 220.0 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"世界掉落","method":"世界掉落 · 可在多个区域随机掉落，未指定首领。","en":"Kaom's Heart","cat":"传奇","base":"Conqueror Plate","e":220.0,"url":"https://exilescope.com/uniques/kaoms-heart/","n":54},{"zh":"英雄悲劇","baseZh":"永恆珠寶","alias":"","dbPath":"Heroic_Tragedy","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 198.9 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"死境探險","method":"死境探險 · 幽隱島嶼 · 墮落起源．奧爾羅斯（Olroth）","en":"Heroic Tragedy","cat":"传奇","base":"Timeless Jewel","e":198.9,"url":"https://exilescope.com/uniques/heroic-tragedy/","n":55},{"zh":"為了烏托邦","baseZh":"岩石護符","alias":"","dbPath":"For_Utopia","v":"Good / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 198.9 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"世界掉落","method":"世界掉落 · 可在多个区域随机掉落，未指定首领。","en":"For Utopia","cat":"传奇","base":"Stone Charm","e":198.9,"url":"https://exilescope.com/uniques/for-utopia/","n":56},{"zh":"始料未及的後果","baseZh":"深淵碑牌","alias":"","dbPath":"Unforeseen_Consequences","v":"Good / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 198.9 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"深淵","method":"深淵 · 深渊相关掉落，未确认专属首领。","en":"Unforeseen Consequences","cat":"传奇","base":"Abyss Tablet","e":198.9,"url":"https://poe2db.tw/tw/Unforeseen_Consequences","n":57},{"zh":"智者織衫","baseZh":"華貴環甲","alias":"","dbPath":"Loreweave","v":"Other / Other","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 197.53 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"特殊配方","method":"特殊配方 · 将「東遊記」交给丹尼格（Dannig），再用 60 枚传奇戒指兑换。","en":"Loreweave","cat":"传奇","base":"Ornate Ringmail","e":197.53,"url":"https://exilescope.com/uniques/loreweave/","n":58},{"zh":"驚懼飛掠","baseZh":"紋刻護腕","alias":"","dbPath":"Horrors_Flight","v":"Good / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 185.64 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"譫妄","method":"譫妄 · 凋萎敗柳 · 渡鴉欺詐者（The Raven Trickster）","en":"Horror's Flight","cat":"传奇","base":"Engraved Bracers","e":185.64,"url":"https://exilescope.com/uniques/horrors-flight/","n":59},{"zh":"漆黑之刃","baseZh":"貪婪之劍","alias":"","dbPath":"Sable_Edge","v":"Good / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 159.12 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"征服者","method":"征服者 · 塞拉斯之主．瑟薇拉（Sevira, Sovereign of Silas）","en":"Sable Edge","cat":"传奇","base":"Covetous Blade","e":159.12,"url":"https://exilescope.com/uniques/sable-edge/","n":60},{"zh":"限制之令","baseZh":"毒蛇便帽","alias":"","dbPath":"Constricting_Command","v":"Good / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 159.12 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"世界掉落","method":"世界掉落 · 可在多个区域随机掉落，未指定首领。","en":"Constricting Command","cat":"传奇","base":"Viper Cap","e":159.12,"url":"https://exilescope.com/uniques/constricting-command/","n":61},{"zh":"布魯特斯的刑具","baseZh":"晨星","alias":"","dbPath":"Brutus_Lead_Sprinkler","v":"Good / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 145.86 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"世界掉落","method":"世界掉落 · 可在多个区域随机掉落，未指定首领。","en":"Brutus' Lead Sprinkler","cat":"传奇","base":"Morning Star","e":145.86,"url":"https://exilescope.com/uniques/brutus-lead-sprinkler/","n":62},{"zh":"妄想症","baseZh":"鑽石","alias":"","dbPath":"Megalomaniac","v":"Excellent / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 145.86 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"譫妄","method":"譫妄 · 幻像異界（Simulacrum）奖励，与科賽斯有关。","en":"Megalomaniac","cat":"传奇","base":"Diamond (Corrupted)","e":145.86,"url":"https://exilescope.com/uniques/megalomaniac/","n":63},{"zh":"信仰之錘","baseZh":"巨型重錘","alias":"","dbPath":"The_Hammer_of_Faith","v":"Good / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 132.6 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"世界掉落","method":"世界掉落 · 可在多个区域随机掉落，未指定首领。","en":"The Hammer of Faith","cat":"传奇","base":"Giant Maul","e":132.6,"url":"https://exilescope.com/uniques/the-hammer-of-faith/","n":64},{"zh":"火焰之花","baseZh":"日耀項鍊","alias":"","dbPath":"Fireflower","v":"Potential / Potential","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 132.6 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"世界掉落","method":"世界掉落 · 可在多个区域随机掉落，未指定首领。","en":"Fireflower","cat":"传奇","base":"Solar Amulet","e":132.6,"url":"https://exilescope.com/uniques/fireflower/","n":65},{"zh":"滅世","baseZh":"合成弓","alias":"","dbPath":"Doomfletch","v":"Good / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 119.34 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"世界掉落","method":"世界掉落 · 可在多个区域随机掉落，未指定首领。","en":"Doomfletch","cat":"传奇","base":"Composite Bow","e":119.34,"url":"https://exilescope.com/uniques/doomfletch/","n":66},{"zh":"原罪","baseZh":"紫晶戒指","alias":"","dbPath":"Original_Sin","v":"Potential / Potential","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 117.96 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"世界掉落","method":"世界掉落 · 可在多个区域随机掉落，未指定首领。","en":"Original Sin","cat":"传奇","base":"Amethyst Ring","e":117.96,"url":"https://exilescope.com/uniques/original-sin/","n":67},{"zh":"引導之掌：眼","baseZh":"神殿權杖","alias":"","dbPath":"Guiding_Palm_of_the_Eye","v":"Good / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 106.08 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"世界掉落","method":"世界掉落 · 可在多个区域随机掉落，未指定首领。","en":"Guiding Palm of the Eye","cat":"传奇","base":"Shrine Sceptre","e":106.08,"url":"https://exilescope.com/uniques/guiding-palm-of-the-eye/","n":68},{"zh":"引導之掌：心","baseZh":"神殿權杖","alias":"","dbPath":"Guiding_Palm_of_the_Heart","v":"Good / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 106.08 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"世界掉落","method":"世界掉落 · 可在多个区域随机掉落，未指定首领。","en":"Guiding Palm of the Heart","cat":"传奇","base":"Shrine Sceptre","e":106.08,"url":"https://exilescope.com/uniques/guiding-palm-of-the-heart/","n":69},{"zh":"引導之掌：靈","baseZh":"神殿權杖","alias":"","dbPath":"Guiding_Palm_of_the_Mind","v":"Good / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 106.08 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"世界掉落","method":"世界掉落 · 可在多个区域随机掉落，未指定首领。","en":"Guiding Palm of the Mind","cat":"传奇","base":"Shrine Sceptre","e":106.08,"url":"https://exilescope.com/uniques/guiding-palm-of-the-mind/","n":70},{"zh":"無盡之衣","baseZh":"服裝","alias":"","dbPath":"Tabula_Rasa","v":"Good / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 106.08 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"世界掉落","method":"世界掉落 · 可在多个区域随机掉落，未指定首领。","en":"Tabula Rasa","cat":"传奇","base":"Garment","e":106.08,"url":"https://exilescope.com/uniques/tabula-rasa/","n":71},{"zh":"貪慾之記","baseZh":"金光戒指","alias":"","dbPath":"Andvarius","v":"Good / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 106.08 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"世界掉落","method":"世界掉落 · 可在多个区域随机掉落，未指定首领。","en":"Andvarius","cat":"传奇","base":"Gold Ring","e":106.08,"url":"https://exilescope.com/uniques/andvarius/","n":72},{"zh":"信仰的自由","baseZh":"祭祀碑牌","alias":"","dbPath":"Freedom_of_Faith","v":"Good / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 106.08 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"祭祀","method":"祭祀 · 祭祀相关掉落，未确认专属首领。","en":"Freedom of Faith","cat":"传奇","base":"Ritual Tablet","e":106.08,"url":"https://exilescope.com/uniques/freedom-of-faith/","n":73},{"zh":"邊陲","baseZh":"赤木之弓","alias":"","dbPath":"Periphery","v":"Good / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 92.82 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"祭祀","method":"祭祀 · 凱爾塔斯 · 博德克（The Bodach）。原站仅标祭祀奖励。","en":"Periphery","cat":"传奇","base":"Heartwood Shortbow","e":92.82,"url":"https://poe2db.tw/tw/Periphery","n":74},{"zh":"灰製","baseZh":"邊緣之盔","alias":"","dbPath":"Greymake","v":"Good / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 92.82 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"世界掉落","method":"世界掉落 · 可在多个区域随机掉落，未指定首领。","en":"Greymake","cat":"传奇","base":"Brimmed Helm","e":92.82,"url":"https://exilescope.com/uniques/greymake/","n":75},{"zh":"貝雷克的冰與雷之曲","baseZh":"雙玉戒指","alias":"","dbPath":"Bereks_Grip","v":"Good / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 92.82 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"世界掉落","method":"世界掉落 · 可在多个区域随机掉落，未指定首领。","en":"Berek's Grip","cat":"传奇","base":"Two-Stone Ring","e":92.82,"url":"https://exilescope.com/uniques/bereks-grip/","n":76},{"zh":"烏特雷的聖杯","baseZh":"卓越魔力藥劑","alias":"","dbPath":"Uhtreds_Chalice","v":"Good / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 92.82 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"死境探險","method":"死境探險 · 隱密神廟 · 烏特雷（Uhtred, the Stardrinker）","en":"Uhtred's Chalice","cat":"传奇","base":"Transcendent Mana Flask","e":92.82,"url":"https://exilescope.com/uniques/uhtreds-chalice/","n":77},{"zh":"神聖烈焰","baseZh":"神殿權杖","alias":"","dbPath":"Sacred_Flame","v":"Good / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 79.56 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"燃燒豐碑","method":"燃燒豐碑 · 灰燼仲裁者（The Arbiter of Ash）","en":"Sacred Flame","cat":"传奇","base":"Shrine Sceptre","e":79.56,"url":"https://exilescope.com/uniques/sacred-flame/","n":78},{"zh":"沉默之雷","baseZh":"磨難棍棒","alias":"","dbPath":"Mjölner","v":"Good / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 79.56 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"世界掉落","method":"世界掉落 · 可在多个区域随机掉落，未指定首领。","en":"Mjölner","cat":"传奇","base":"Torment Club","e":79.56,"url":"https://www.poe2wiki.net/wiki/Mj%C3%B6lner","n":79},{"zh":"烈日碎片","baseZh":"排列輕盾","alias":"","dbPath":"Sunsplinter","v":"Good / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 79.56 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"世界掉落","method":"世界掉落 · 可在多个区域随机掉落，未指定首领。","en":"Sunsplinter","cat":"传奇","base":"Array Buckler","e":79.56,"url":"https://exilescope.com/uniques/sunsplinter/","n":80},{"zh":"卡迪羅的詭計","baseZh":"灌注箭袋","alias":"","dbPath":"Cadiros_Gambit","v":"Good / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 79.56 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"世界掉落","method":"世界掉落 · 可在多个区域随机掉落，未指定首领。","en":"Cadiro's Gambit","cat":"传奇","base":"Primed Quiver","e":79.56,"url":"https://exilescope.com/uniques/cadiros-gambit/","n":81},{"zh":"黯炎","baseZh":"紫晶戒指","alias":"","dbPath":"Blackflame","v":"Potential / Potential","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 79.56 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"世界掉落","method":"世界掉落 · 可在多个区域随机掉落，未指定首领。","en":"Blackflame","cat":"传奇","base":"Amethyst Ring","e":79.56,"url":"https://exilescope.com/uniques/blackflame/","n":82},{"zh":"索伏之血","baseZh":"琥珀護身符","alias":"","dbPath":"Xophs_Blood","v":"Potential / Potential","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 79.56 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"裂痕","method":"裂痕 · 扭曲領域 · 萬眾歸一．烈許（Xesht）","en":"Xoph's Blood","cat":"传奇","base":"Amber Amulet","e":79.56,"url":"https://exilescope.com/uniques/xophs-blood/","n":83},{"zh":"磨難之軛","baseZh":"血石項鍊","alias":"","dbPath":"Yoke_of_Suffering","v":"Potential / Potential","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 79.56 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"世界掉落","method":"世界掉落 · 可在多个区域随机掉落，未指定首领。","en":"Yoke of Suffering","cat":"传奇","base":"Bloodstone Amulet","e":79.56,"url":"https://exilescope.com/uniques/yoke-of-suffering/","n":84},{"zh":"夢語之痕","baseZh":"藍玉戒指","alias":"","dbPath":"Dream_Fragments","v":"Potential / Potential","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 79.56 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"世界掉落","method":"世界掉落 · 可在多个区域随机掉落，未指定首领。","en":"Dream Fragments","cat":"传奇","base":"Sapphire Ring","e":79.56,"url":"https://exilescope.com/uniques/dream-fragments/","n":85},{"zh":"祭禮之雨","baseZh":"裝飾之盔","alias":"","dbPath":"The_Bringer_of_Rain","v":"Good / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 66.3 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"世界掉落","method":"世界掉落 · 可在多个区域随机掉落，未指定首领。","en":"The Bringer of Rain","cat":"传奇","base":"Decorated Helm","e":66.3,"url":"https://exilescope.com/uniques/the-bringer-of-rain/","n":86},{"zh":"元素的庇護","baseZh":"錯綜紋章盾","alias":"","dbPath":"Prism_Guardian","v":"Good / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 66.3 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"世界掉落","method":"世界掉落 · 可在多个区域随机掉落，未指定首领。","en":"Prism Guardian","cat":"传奇","base":"Intricate Crest Shield","e":66.3,"url":"https://exilescope.com/uniques/prism-guardian/","n":87},{"zh":"極地之嗥","baseZh":"羽毛便帽","alias":"","dbPath":"Alphas_Howl","v":"Good / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 66.3 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"世界掉落","method":"世界掉落 · 可在多个区域随机掉落，未指定首领。","en":"Alpha's Howl","cat":"传奇","base":"Plumed Cap","e":66.3,"url":"https://exilescope.com/uniques/alphas-howl/","n":88},{"zh":"拒絕命運","baseZh":"翠玉護身符","alias":"","dbPath":"Defiance_of_Destiny","v":"Good / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 66.3 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"世界掉落","method":"世界掉落 · 可在多个区域随机掉落，未指定首领。","en":"Defiance of Destiny","cat":"传奇","base":"Jade Amulet","e":66.3,"url":"https://exilescope.com/uniques/defiance-of-destiny/","n":89},{"zh":"魔暴之痕","baseZh":"盲信之弓","alias":"","dbPath":"Voltaxic_Rift","v":"Good / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 53.04 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"世界掉落","method":"世界掉落 · 可在多个区域随机掉落，未指定首领。","en":"Voltaxic Rift","cat":"传奇","base":"Fanatic Bow","e":53.04,"url":"https://exilescope.com/uniques/voltaxic-rift/","n":90},{"zh":"歐羅的貢品","baseZh":"暮光長劍","alias":"","dbPath":"Oros_Sacrifice","v":"Good / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 53.04 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"世界掉落","method":"世界掉落 · 可在多个区域随机掉落，未指定首领。","en":"Oro's Sacrifice","cat":"传奇","base":"Twilight Longsword","e":53.04,"url":"https://exilescope.com/uniques/oros-sacrifice/","n":91},{"zh":"五芒屏障","baseZh":"黑鋼塔盾","alias":"","dbPath":"Chernobogs_Pillar","v":"Good / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 53.04 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"世界掉落","method":"世界掉落 · 可在多个区域随机掉落，未指定首领。","en":"Chernobog's Pillar","cat":"传奇","base":"Blacksteel Tower Shield","e":53.04,"url":"https://exilescope.com/uniques/chernobogs-pillar/","n":92},{"zh":"里歐波德的掌聲","baseZh":"刺繡手套","alias":"","dbPath":"Leopolds_Applause","v":"Good / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 53.04 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"世界掉落","method":"世界掉落 · 可在多个区域随机掉落，未指定首领。","en":"Leopold's Applause","cat":"传奇","base":"Embroidered Gloves","e":53.04,"url":"https://exilescope.com/uniques/leopolds-applause/","n":93},{"zh":"多里亞尼之型","baseZh":"鱗片鎖甲","alias":"","dbPath":"Doryanis_Prototype","v":"Good / Excellent","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 53.04 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"世界掉落","method":"世界掉落 · 可在多个区域随机掉落，未指定首领。","en":"Doryani's Prototype","cat":"传奇","base":"Scale Mail","e":53.04,"url":"https://exilescope.com/uniques/doryanis-prototype/","n":94},{"zh":"索拉萊的輝耀","baseZh":"板甲腰帶","alias":"","dbPath":"Solerais_Radiance","v":"Potential / Potential","variant":"Strict / Normal 筛选分档","priceSource":"PoE2Filter 估价 · 53.04 ex","tm":"12月25日","detail":"传奇数据导入于 12 月 25 日，12 月 26 日汇率","t":"20261225","liq":"未知","reason":"该日未统计逐件成交量","latest":"","got":"世界掉落","method":"世界掉落 · 可在多个区域随机掉落，未指定首领。","en":"Solerai's Radiance","cat":"传奇","base":"Plate Belt","e":53.04,"url":"https://exilescope.com/uniques/solerais-radiance/","n":95}],[]]</script>
+<script>'use strict';
+const root=document.documentElement, $=s=>document.getElementById(s);
+const [all,other]=JSON.parse($('data').textContent);
+const q=$('q'),cat=$('cat'),statusBox=$('status'),panel=$('results'),tip=$('tip');
+const esc=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const norm=s=>s.toLowerCase().replace(/[‘’]/g,"'").replace(/\s+/g,' ').trim();
+const money=(v,digits=2)=>v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:digits});
+const fx=Number("366.69");
+const ico=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
+const systemDark=window.matchMedia?.('(prefers-color-scheme: dark)');
+const paletteButton=$('palette'), modeButton=$('mode');
+function markChoice(list,value){
+ let name='';
+ for(const option of list.children){
+  const picked=option.dataset.value===value;
+  option.setAttribute('aria-checked',String(picked));
+  if(picked)name=option.textContent.trim();
+ }
+ return name;
+}
+function applyAppearance(){
+ const {theme,preference}=root.dataset;
+ const actual=preference==='system'?(systemDark?.matches?'dark':'light'):preference;
+ root.dataset.mode=actual;
+ const name=markChoice($('palette-list'),theme);
+ $('palette-name').textContent=name;
+ paletteButton.setAttribute('aria-label','配色方案，'+name);
+ const mode=markChoice($('mode-list'),preference);
+ const label='明暗模式，'+mode+(preference==='system'?'（当前为'+(actual==='dark'?'深色':'浅色')+'）':'');
+ modeButton.title=label;
+ modeButton.setAttribute('aria-label',label);
+ $('mode-glyph').setAttribute('href',actual==='dark'?'#moon':'#sun');
+}
+applyAppearance();
+function systemChanged(){if(root.dataset.preference==='system')applyAppearance()}
+if(systemDark?.addEventListener)systemDark.addEventListener('change',systemChanged);
+else systemDark?.addListener?.(systemChanged);
+let openDropdown=null;
+function closeDropdown(restoreFocus=false){
+ if(!openDropdown)return;
+ const {button,list}=openDropdown;
+ openDropdown=null;
+ button.setAttribute('aria-expanded','false');
+ list.hidden=true;
+ if(restoreFocus)button.focus({preventScroll:true});
+}
+function setupDropdown(button,property){
+ const list=$(button.getAttribute('aria-controls'));
+ const options=Array.from(list.children);
+ function open(end=false){
+  closeDropdown();
+  openDropdown={button,list};
+  list.hidden=false;
+  button.setAttribute('aria-expanded','true');
+  const current=options.find(option=>option.getAttribute('aria-checked')==='true');
+  (end?options[options.length-1]:current||options[0]).focus({preventScroll:true});
+ }
+ button.onclick=()=>openDropdown?.button===button?closeDropdown(true):open();
+ button.onkeydown=e=>{
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();open(e.key==='ArrowUp')}
+ };
+ for(const option of options)option.onclick=()=>{
+  root.dataset[property]=option.dataset.value;
+  applyAppearance();
+  closeDropdown(true);
+ };
+ list.onkeydown=e=>{
+  const at=options.indexOf(document.activeElement);
+  const n=options.length;
+  let next;
+  switch(e.key){
+   case 'ArrowDown':next=(at+1)%n;break;
+   case 'ArrowUp':next=(at+n-1)%n;break;
+   case 'Home':next=0;break;
+   case 'End':next=n-1;break;
+   case 'Tab':closeDropdown(true);return;
+   default:return;
+  }
+  e.preventDefault();
+  options[next].focus({preventScroll:true});
+ };
+}
+setupDropdown(paletteButton,'theme');
+setupDropdown(modeButton,'preference');
+function clickAway(e){
+ if(openDropdown&&!openDropdown.button.parentElement.contains(e.target))closeDropdown();
+}
+document.addEventListener('pointerdown',clickAway);
+document.addEventListener('focusin',clickAway);
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&openDropdown){e.preventDefault();closeDropdown(true)}
+});
+
+function hint(value,text,cl='',role='span'){
+ return '<'+role+' tabindex="0" class="'+cl+'" data-tip="'+esc(text)+'"'+(role==='button'?' type="button"':'')+'>'+value+'</'+role+'>'
+}
+let active=null;
+function hide(){
+ if(active)active.removeAttribute('aria-describedby');
+ active=null;tip.hidden=true;
+}
+function show(el){
+ if(!el||!el.closest('body'))return;
+ hide();active=el;tip.textContent=el.dataset.tip;tip.hidden=false;
+ el.setAttribute('aria-describedby','tip');
+ const b=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+ let x=Math.max(10,Math.min(innerWidth-w-10,b.left+(b.width-w)/2));
+ let y=b.top>h+14 ? b.top-h-8 : b.bottom+8;
+ tip.style.left=x+'px';tip.style.top=Math.max(10,Math.min(innerHeight-h-10,y))+'px';
+}
+const hoverTarget=e=>e.target.closest?.('[data-tip]');
+document.addEventListener('pointerover',e=>{if(e.pointerType!=='touch'&&hoverTarget(e)&&hoverTarget(e)!==active)show(hoverTarget(e))});
+document.addEventListener('pointerout',e=>{if(e.pointerType!=='touch'&&active&&active===hoverTarget(e)&&!active.contains(e.relatedTarget))hide()});
+document.addEventListener('focusin',e=>{if(hoverTarget(e))show(hoverTarget(e));else hide()});
+document.addEventListener('focusout',e=>{if(active===hoverTarget(e))hide()});
+document.addEventListener('click',e=>{
+ const el=hoverTarget(e);
+ if(el)show(el);else hide();
+ const btn=e.target.closest?.('.toggle-row');
+ if(btn){const tr=btn.closest('tr');btn.setAttribute('aria-expanded',tr.classList.toggle('expanded'));}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+addEventListener('scroll',hide,true);addEventListener('resize',hide);
+for(const c of [...new Set(all.map(r=>r.cat))].sort((a,b)=>all.filter(r=>r.cat===b).length-all.filter(r=>r.cat===a).length)){
+ const option=document.createElement('option');option.value=c;option.textContent=c;cat.append(option);
+}
+
+function useBrowserLocale(scope){
+ const language=navigator.languages?.[0]||navigator.language||'en';
+ const section=/^(?:zh|cmn|yue)(?:[-_]|$)/i.test(language)?'tw':'us';
+ for(const link of scope.querySelectorAll('a[href^="https://poe2db.tw/"]')){
+  const target=new URL(link.href);
+  if(target.hostname!=='poe2db.tw')continue;
+  const path=target.pathname.replace(/^\/(?:us|cn|tw)(?=\/|$)/i,'/'+section);
+  if(target.pathname!==path){target.pathname=path;link.href=target.href}
+ }
+}
+useBrowserLocale(document);
+window.addEventListener('languagechange',()=>useBrowserLocale(document));
+function dbName(r){
+ if(!r.dbPath) return esc(r.zh);
+ const details=r.alias?' data-tip="'+esc('PoE2DB 繁中名为「'+r.alias+'」。此处保留原表译名。')+'"':'';
+ return '<a class="db-item" href="https://poe2db.tw/us/'+esc(r.dbPath)+'"'+details+' target="_blank" rel="noreferrer" aria-label="'+esc(r.zh+'，在 PoE2DB 查看物品')+'">'+esc(r.zh)+'</a>';
+}
+function rowHtml(r){
+ const inD=fx>0&&r.e>=fx&&r.en!=='Divine Orb';
+ const traded=r.liq==='有成交';
+ const amount=money(inD?r.e/fx:r.e),dvalue=money(r.e/fx,4);
+ const source=r.priceSource;
+ const priceInfo=(!(fx>0)?'按崇高石显示':inD?'折合 '+money(r.e,4)+' e':r.en==='Divine Orb'?'神圣石参考价 '+money(r.e,4)+' e':'约合 '+dvalue+' d')+'\n'+source+(r.latest?'\n'+r.latest:'');
+ const mark='<span class="dash">—</span>';
+ const price=hint(amount+' <span class="unit">'+(inD?'d':'e')+'</span>',priceInfo,'money','button');
+ const info=hint(esc(r.liq)+ico('info'),r.reason,'signal'+(traded?' ok':''),'button');
+ const v=r.v==='—'?mark:esc(r.v);
+ return '<tr data-index="'+r.n+'"><td>'+r.n+'</td><td data-number="'+r.n+'">'+esc(r.cat)+'</td>'+
+ '<td lang="en"><span class="plain">'+esc(r.en)+'</span><button type="button" class="toggle-row" aria-expanded="false">'+esc(r.en)+ico('chevron')+'</button></td>'+
+ '<td lang="zh-Hant">'+dbName(r)+'</td><td data-label="底材">'+(r.base==='—'?mark:hint('<span lang="zh-Hant">'+esc(r.baseZh)+'</span>',r.base,'basename','button'))+'</td>'+
+ '<td data-label="变体">'+hint(v,r.variant)+'</td><td>'+price+'</td>'+
+ '<td data-label="时间（北京）">'+hint(esc(r.tm),r.detail)+'</td><td data-label="流动性">'+info+'</td>'+
+ '<td data-label="获取方式">'+hint(esc(r.got),r.method)+'</td>'+
+ '<td data-label="证据">'+(r.url?'<a href="'+esc(r.url)+'" target="_blank" rel="noreferrer" aria-label="查看 '+esc(r.en)+' 的资料">查看'+ico('link')+'</a>':mark)+'</td></tr>';
+}
+let by='e',order=-1;
+const model=all.map(r=>({row:r,text:norm([r.en,r.zh,r.alias,r.cat,r.base,r.baseZh,r.v,r.method,r.got,r.priceSource,r.url,r.liq].join(' ')),html:rowHtml(r)}));
+function update(){
+ hide();
+ const query=norm(q.value).split(' '),filter=cat.value,state=statusBox.value;
+ const items=model.filter(({row:r,text})=>(!filter||r.cat===filter)&&(!state||
+  (state==='trade'&&r.liq==='有成交')||(state==='unknown'&&r.liq==='未知')||(state==='none'&&r.liq==='未见成交')||
+  (state==='estimate'&&!r.priceSource.startsWith('GGG'))||(state==='hourly'&&r.priceSource.startsWith('GGG')))&&query.every(x=>text.includes(x)));
+ items.sort(({row:a},{row:b})=>{
+   const diff=['en','zh'].includes(by)?a[by].localeCompare(b[by],by==='en'?'en':'zh-Hant'):a[by]-b[by];
+   return order*diff||a.n-b.n
+ });
+ $('rows').innerHTML=items.map(it=>it.html).join('');
+ useBrowserLocale($('rows'));
+ $('count').textContent=items.length+' / '+all.length;
+ $('empty').hidden=items.length!==0;
+ panel.scrollTop=0;
+}
+for(const th of document.querySelectorAll('th[data-by]')){
+ th.querySelector('button').addEventListener('click',()=>{
+  const next=th.dataset.by;
+  order=next===by?-order:next==='e'||next==='t'?-1:1;
+  by=next;
+  for(const t of document.querySelectorAll('th[data-by]')){
+   t.setAttribute('aria-sort',t===th?order===1?'ascending':'descending':'none');
+   const u=t.querySelector('use');if(u)u.setAttribute('href',t===th?'#sort':'#both');
+  }
+  update()
+ });
+}
+q.oninput=cat.onchange=statusBox.onchange=update;
+$('reset').onclick=()=>{q.value=cat.value=statusBox.value='';update();q.focus()};
+$('more').innerHTML=other.map(([en,val,peak,short,full,why,detail])=>'<tr><td>'+esc(en)+'</td><td>'+(!Number.isFinite(+val)||!val?'—':money(+val,4))+'</td><td>'+(!Number.isFinite(+peak)||!peak?'—':money(+peak,4))+'</td><td>'+hint(esc(short),full)+'</td><td>'+hint(esc(why),detail.replaceAll('ex','e'))+'</td></tr>').join('');
+update();
+let openBeforePrint=false;
+addEventListener('beforeprint',()=>{hide();openBeforePrint=$('watch').open;$('watch').open=true});
+addEventListener('afterprint',()=>{$('watch').open=openBeforePrint});
+</script>
+</body>
+</html>
