@@ -80,7 +80,7 @@ def references(main, watch, index):
         name = row[0]
         if name in index:
             notes.append(dict(name=name, base=index[name], high=False, method=""))
-    return checked(notes)
+    return combine(checked(notes))
 
 
 def report(raw, config):
@@ -107,10 +107,23 @@ def checked(rows):
     return rows
 
 
+def _canonical(row):
+    # Older HTML included state labels in the English base, and repeated
+    # the gem base after "/" in the name. Keep actual base tiers distinct.
+    base = re.sub(r"(?: \((?:Corrupted|Mirrored)\))+$", "", row["base"])
+    name = row["name"]
+    if base and name.endswith("/" + base) and len(name) > len(base) + 1:
+        name = name.removesuffix("/" + base)
+    if base != row["base"] or name != row["name"]:
+        return dict(row, name=name, base=base)
+    return row
+
+
 def combine(*groups):
     out = {}
     for rows in groups:
-        for r in rows:
+        for row in rows:
+            r = _canonical(row)
             k = r["name"], r["base"]
             old = out.get(k)
             if old and old["high"] and not r["high"]:
@@ -142,4 +155,4 @@ def read_season(data, config):
     rows = checked(data.get("items"))
     if not any(r["high"] for r in rows):
         raise ValueError("日档缺少主表")
-    return rows
+    return combine(rows)
