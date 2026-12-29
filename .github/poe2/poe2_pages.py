@@ -1,6 +1,10 @@
 """Publish only validated PoE2 data to a dedicated subtree of an existing Pages site."""
 
 import argparse
+from collections import Counter, defaultdict
+from hashlib import sha256
+from http.client import HTTPException
+import time
 from datetime import date, datetime, timedelta, timezone
 from html import escape
 from html.parser import HTMLParser
@@ -10,12 +14,32 @@ import os
 from pathlib import Path
 import re
 from urllib.parse import urlsplit
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 if __package__:
-    from poe2_pricing.history import checked, combine, references, split_report
+    from poe2_pricing import exchange
+    from poe2_pricing.history import (
+        canonical,
+        checked,
+        combine,
+        curate,
+        observe_row,
+        placeholder,
+        references,
+        split_report,
+    )
 else:  # The Pages repo contains only this script, the pure parser, dictionary and template.
-    from history import checked, combine, references, split_report
+    import exchange
+    from history import (
+        canonical,
+        checked,
+        combine,
+        curate,
+        observe_row,
+        placeholder,
+        references,
+        split_report,
+    )
 
 ASSETS = Path(__file__).resolve().parent
 BEIJING = timezone(timedelta(hours=8))
@@ -110,7 +134,7 @@ def listings(main, watch):
         name = row["en"].strip()
         cat = row["cat"].strip()
         base = (row.get("base") or "—").strip()
-        ex = row["e"]
+        ex = row.get("e")
         if (
             not name
             or not cat
@@ -212,7 +236,119 @@ def render(fields, nav):
     )
 
 
-def publish(site, raw, day, league, index):
+def identity(row):
+    r = canonical(
+        dict(name=row["en"], base=row["base"] if row["cat"] == "传奇" else "")
+    )
+    return r["name"], r["base"]
+
+
+def complete_metadata(rows, archive, days, league, tw):
+    """Use only matching static information. Never copy a past price or volume."""
+    missing = {
+        identity(r): r for r in rows if placeholder(r.get("method") or r.get("got"))
+    }
+    for day in sorted(days, reverse=True):
+        if not missing:
+            break
+        old, _ = split_report((archive / (day + ".html")).read_bytes(), league)
+        for prev in old:
+            key = identity(prev)
+            if key in missing and not placeholder(prev.get("method")):
+                target = missing.pop(key)
+                for field in ("got", "method", "url"):
+                    target[field] = prev.get(field) or ""
+    for row in rows:
+        name, base = identity(row)
+        if placeholder(row.get("method") or row.get("got")):
+            row.update(got="待核", method="具体获取条件待核。")
+        for field, k in (("zh", name), ("baseZh", base)):
+            if k and placeholder(row.get(field)) and k in tw:
+                row[field] = tw[k]
+
+
+def fetch_hour(start):
+    url = "https://web.poecdn.com/api/currency-exchange/poe2/" + str(start)
+    with urlopen(
+        Request(url, headers={"User-Agent": "PoE2PricePanel/1.0"}), timeout=9
+    ) as response:
+        if response.status != 200:
+            raise ValueError("Invalid exchange response")
+        return json.loads(response.read(MAX_SIZE))
+
+
+def liquidity(rows, watch, ids, end, league, fetch=fetch_hour):
+    """Independently check the report when the file has no usable trade evidence."""
+    volumes = defaultdict(Counter)
+    quotes = {}
+    hours = 0
+    for start in range(end - 3600, end - 86401, -3600):
+        try:
+            data = fetch(start)
+            entries = list(exchange.trades(data, league, start))
+            if not entries:
+                continue
+            if start == end - 3600:
+                quotes = {n: ex for n, ex, _ in exchange.prices(entries, ids)}
+            exchange.count_volume(entries, ids, start, volumes)
+            hours += 1
+        except (OSError, ValueError, TypeError, KeyError, HTTPException) as exc:
+            if getattr(exc, "code", 0) in (403, 429):
+                break
+    last = datetime.fromtimestamp(end, BEIJING)
+    window = f"北京时间 {last - timedelta(days=1):%m月%d日 %H:%M} 至 {last:%m月%d日 %H:%M}，覆盖 {hours}/24 小时"
+    named = defaultdict(set)
+    for native in volumes:
+        if native in ids:
+            named[ids[native]].add(native)
+    priced = 0
+    output = []
+    for row in rows:
+        name = row["en"]
+        if row["cat"] == "传奇" or row["v"] not in ("—", "-", ""):
+            row["reason"] = "交易所无法确认该单品或具体变体的成交。"
+        elif len(named[name]) != 1:
+            row["reason"] = window + "。没有可唯一匹配的成交 ID，保留未知。"
+        else:
+            native = next(iter(named[name]))
+            v = volumes[native]
+            qty = sum(v[k] for k in ("d", "e", "c", "other"))
+            row["liq"] = "有成交"
+            row["reason"] = (
+                window
+                + f"，{v['active']} 小时有成交，共 {qty:,} 件。按交易对计 d {v['d']:,}、e {v['e']:,}、c {v['c']:,}、其他 {v['other']:,}。"
+                + ("低流动性，样本不足 5 件。" if qty < 5 else "")
+            )
+            if native in quotes:
+                val = quotes[native]
+                row.update(
+                    e=val,
+                    priceSource="GGG 交易所 · 最近已结束小时成交均价",
+                    tm=last.strftime("%m月%d日 %H:%M"),
+                    detail=f"北京时间 {last - timedelta(hours=1):%Y年%m月%d日 %H:%M} 至 {last:%Y年%m月%d日 %H:%M}",
+                    t=last.strftime("%Y%m%d%H%M%S"),
+                    latest="",
+                )
+                if val <= 50:
+                    watch.append(observe_row(row, "最近小时成交均价未超过 50 e"))
+                    continue
+                priced += 1
+        output.append(row)
+    rows[:] = output
+    rates = {
+        ids[n]: v
+        for n, v in quotes.items()
+        if ids[n] in (exchange.DIVINE, exchange.CHAOS)
+    }
+    details = f"官方交易所 · {window}。{priced} 件按最近已结束小时的成交均价排名，其余保留逐项标注的估价或挂牌。成交量按物品 ID 统计，两端均为正，同小时同一交易对只计一次。"
+    if exchange.DIVINE in rates and exchange.CHAOS in rates:
+        details += f" 最近小时 1 d ≈ {rates[exchange.DIVINE]:.6f} e，1 c ≈ {rates[exchange.CHAOS]:.6f} e。"
+    return details
+
+
+def publish(
+    site, raw, day, league, index, *, tw=None, ids=None, end=None, fetch=fetch_hour
+):
     """Replace this day only, recompute the union, and keep the latest report at the index."""
     slug = league.lower().replace(" ", "-")
     if not re.fullmatch("[a-z0-9][a-z0-9-]*", slug):
@@ -221,10 +357,8 @@ def publish(site, raw, day, league, index):
     desc = Description(text)
     if report_date(desc.title) != day:
         raise ValueError("Unexpected report date")
-    main, watch = listings(*split_report(raw, league))
-    daily = combine(references(main, watch, index))
-    if not any(r["high"] for r in daily):
-        raise ValueError("No high-value items")
+    supplied, others = split_report(raw, league)
+    main, watch = listings(*curate(supplied, others, index, current=bool(end)))
     folder = site / "poe2" / "prices"
     archive = folder / slug
     if any(p.is_symlink() for p in (site / "poe2", folder, archive)):
@@ -240,6 +374,38 @@ def publish(site, raw, day, league, index):
             or not (archive / (key + ".html")).is_file()
         ):
             raise ValueError("Incomplete day archive")
+    digest = "<!-- input-sha256 " + sha256(raw).hexdigest() + " -->"
+    same = archive / (stamp + ".html")
+    if (
+        end
+        and stamp in batches
+        and digest in same.read_text("utf8")
+        and (folder / "season.json").is_file()
+    ):
+        print("Already archived this report")
+        return
+    complete_metadata(
+        main, archive, [d for d in batches if d <= stamp], league, tw or {}
+    )
+    did_check = end and ids and main and all(r["liq"] == "未知" for r in main)
+    if did_check:
+        detail = liquidity(main, watch, ids, end, league, fetch)
+        main, watch = listings(main, watch)
+        text = detail + " " + text
+        desc.methods = [
+            detail,
+            "单价按未舍入值严格大于 50 e 筛选。页面保留逐项报价时间和来源。历史资料仅补充获取方式和入选记录。",
+        ]
+    if did_check or len(supplied) != len(main):
+        uniques = sum(r["cat"] == "传奇" for r in main)
+        desc.guide = [
+            f"主表 {len(main)} 件，其中传奇 {uniques} 件，其他 {len(main) - uniques} 件。观察区 {len(watch)} 条。",
+            "PoE2Filter 非正常估价、无法确认底材的传奇等留在观察区。观察记录不参与排名。",
+            "获取条件待核的条目不推断掉落途径。请单独核对腐化、复制、孔数和等级等变体。",
+        ]
+    if not main:
+        raise ValueError("No high-value items")
+    daily = references(main, watch, index)
     batches[stamp] = daily
     days = sorted(batches)
     scope = json.dumps(["official", "standard", league], ensure_ascii=False)
@@ -252,7 +418,7 @@ def publish(site, raw, day, league, index):
     package = encode(dict(version=1, scope=scope, days=days, items=items))
     fields = values(text, desc, stamp, league, main, watch)
     nav = '<nav class="sources" aria-label="日档"><a href="../">最新日报与历史日期</a></nav>'
-    document = render(fields, nav)
+    document = render(fields, nav) + digest
     if stamp != days[-1]:
         latest = (archive / (days[-1] + ".html")).read_text("utf8")
         if nav not in latest:
@@ -286,7 +452,7 @@ def publish(site, raw, day, league, index):
 def verify_live(site):
     base = "https://sxcooler.github.io/poe2/prices/"
     folder = site / "poe2" / "prices"
-    version = os.getenv("GITHUB_RUN_ID", "check")
+    version = os.getenv("GITHUB_RUN_ID", "check") + "-" + str(time.time_ns())
     for name in ("season.json", "index.html"):
         expected = (folder / name).read_bytes()
         with urlopen(base + name + "?run=" + version, timeout=15) as response:
@@ -311,10 +477,9 @@ def main():
     if args.day > datetime.now(BEIJING).date():
         raise ValueError("Future report date")
     if __package__:
-        from poe2_pricing.config import Config
-        from poe2_pricing.history import watch_index
+        from .prepare_poe2_pages import market_data
 
-        cfg = dict(league=Config.league, index=watch_index())
+        cfg = market_data()
     else:
         cfg = json.loads((ASSETS / "market.json").read_bytes())
     raw = (
@@ -328,7 +493,12 @@ def main():
     ):
         print("::notice::Today's report is not available. Retaining existing archives.")
         return
-    print(encode(publish(args.site, raw, args.day, cfg["league"], cfg["index"])))
+    end = None
+    if not args.source and args.day == datetime.now(BEIJING).date():
+        end = int(time.time()) // 3600 * 3600
+    result = publish(args.site, raw, args.day, **cfg, end=end)
+    if result:
+        print(encode(result))
 
 
 if __name__ == "__main__":

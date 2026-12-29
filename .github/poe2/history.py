@@ -4,6 +4,7 @@ from datetime import date
 from html.parser import HTMLParser
 import json
 import re
+import math
 
 
 class Embedded(HTMLParser):
@@ -57,7 +58,71 @@ def watch_index():
         bases.setdefault(name, set()).add(base)
     matches = dict.fromkeys(cat.zh.keys() - bases.keys(), "")
     matches.update({k: next(iter(v)) for k, v in bases.items() if len(v) == 1})
+    matches.update({f"{name}/{base}": base for name, base in cat.bases})
     return matches
+
+
+def placeholder(value):
+    return (
+        not value
+        or value.strip() in ("-", "—", "未知")
+        or any(token in value for token in ("待核", "未逐项核实", "未核实", "未确认"))
+    )
+
+
+def observe_row(row, reason):
+    return [
+        row["en"],
+        row.get("e", "—"),
+        "—",
+        row.get("tm", "—"),
+        row.get("detail", "—"),
+        reason,
+        row.get("priceSource") or reason,
+    ]
+
+
+def curate(main, watch, index, *, current=False):
+    """Apply the same admissions check to Drive, local HTML and public archives."""
+    accepted = []
+    observations = list(watch)
+    for original in main:
+        row = dict(original)
+        name = row["en"].strip()
+        price = row.get("e")
+        # Early offline fixtures contained acquisition notes without prices.
+        if not name or (
+            (current or "e" in row)
+            and (
+                type(price) not in (int, float)
+                or not math.isfinite(price)
+                or price <= 50
+            )
+        ):
+            raise ValueError("无效日报单价或名称")
+        row["en"] = name
+        source = row.get("priceSource", "")
+        if "poe2filter" in source.lower():
+            # Older verified reports did not include a type marker.
+            states = re.findall(r"\btype\s*[:=：]\s*([\w.-]+)", source, re.I)
+            if "type" in row:
+                states.append(str(row["type"]))
+            if (
+                (current and not states)
+                or any(x != "0" for x in states)
+                or re.search(r"\b(?:fixed|previous)\b", source, re.I)
+            ):
+                observations.append(observe_row(row, "PoE2Filter 非当期有效估价"))
+                continue
+        row["cat"] = row["cat"].strip()
+        if row["cat"] == "传奇" and placeholder(row.get("base")):
+            base = index.get(name)
+            if not base:
+                observations.append(observe_row(row, "传奇底材或变体待核"))
+                continue
+            row["base"] = base
+        accepted.append(row)
+    return accepted, observations
 
 
 def references(main, watch, index):
@@ -86,7 +151,11 @@ def references(main, watch, index):
 def report(raw, config):
     if not config.official:
         raise ValueError("日报与市场不符")
-    return references(*split_report(raw, config.league), watch_index())
+    index = watch_index()
+    main, watch = curate(*split_report(raw, config.league), index)
+    if not main:
+        raise ValueError("日报缺少有效主表")
+    return references(main, watch, index)
 
 
 def checked(rows):
@@ -107,7 +176,7 @@ def checked(rows):
     return rows
 
 
-def _canonical(row):
+def canonical(row):
     # Older HTML included state labels in the English base, and repeated
     # the gem base after "/" in the name. Keep actual base tiers distinct.
     base = re.sub(r"(?: \((?:Corrupted|Mirrored)\))+$", "", row["base"])
@@ -123,12 +192,12 @@ def combine(*groups):
     out = {}
     for rows in groups:
         for row in rows:
-            r = _canonical(row)
+            r = canonical(row)
             k = r["name"], r["base"]
             old = out.get(k)
             if old and old["high"] and not r["high"]:
                 continue
-            if old and old["method"] and (not r["method"] or "待核" in r["method"]):
+            if old and not placeholder(old["method"]) and placeholder(r["method"]):
                 r = dict(r, method=old["method"])
             out[k] = r
     return [out[k] for k in sorted(out)]
