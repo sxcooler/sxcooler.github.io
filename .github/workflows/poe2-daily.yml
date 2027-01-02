@@ -1,14 +1,12 @@
 name: PoE2 daily archive
 on:
+  push:
+    branches: [master]
+    paths: ['.github/poe2/**', '.github/workflows/poe2-daily.yml']
   schedule:
-    # The report starts at 00:22 Beijing time. Retry late arrivals without duplicating dates.
-    - cron: '17 17,18,20,23,3,7,12,15 * * *'
+    # Beijing 00:22, with retries until today's native report exists.
+    - cron: '22 16,17,19,23,3,7,12,15 * * *'
   workflow_dispatch:
-    inputs:
-      day:
-        description: Optional Beijing date of a restored Drive report (YYYY-MM-DD)
-        required: false
-        type: string
 
 permissions:
   contents: write
@@ -21,30 +19,30 @@ jobs:
   archive:
     if: github.ref == 'refs/heads/master' && github.repository == 'sxcooler/sxcooler.github.io'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: master
-      - name: Validate Drive data and rebuild the daily archive
+          persist-credentials: false
+      - name: Generate League Normal and independent market supplements
         env:
-          POE2_DRIVE_FILE_ID: ${{ secrets.POE2_DRIVE_FILE_ID }}
-          REPORT_DAY: ${{ inputs.day }}
           EVENT: ${{ github.event_name }}
         run: |
           args=()
           if [[ "$EVENT" == schedule ]]; then args+=(--scheduled); fi
-          if [[ -n "$REPORT_DAY" ]]; then args+=(--day "$REPORT_DAY"); fi
-          python3 -B .github/poe2/poe2_pages.py "${args[@]}"
+          python3 -B .github/poe2/daily.py --site . "${args[@]}"
       - name: Commit only the price archive
         id: archive
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git add -- poe2/prices
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m '更新 POE2 高价值日报与赛季资料'
-          git push origin HEAD:master
+          git -c 'credential.helper=!gh auth git-credential' push origin HEAD:master
           echo "changed=true" >> "$GITHUB_OUTPUT"
       - name: Request the branch-based Pages build
         env:

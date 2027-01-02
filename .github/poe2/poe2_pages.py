@@ -271,7 +271,12 @@ def complete_metadata(rows, archive, days, league, tw):
     for row in rows:
         name, base = identity(row)
         if not row.get("method") and placeholder(row.get("got")):
-            row.update(got="待核", method="具体获取条件待核。")
+            if row.get("liq") == "有成交":
+                row.update(
+                    got="交易所兑换", method="该品种在本次官方交易所统计窗口内有成交。"
+                )
+            else:
+                row.update(got="待核", method="具体获取条件待核。")
         for field, k in (("zh", name), ("baseZh", base)):
             if k and placeholder(row.get(field)) and k in tw:
                 row[field] = tw[k]
@@ -370,15 +375,47 @@ def liquidity(rows, watch, ids, end, league, fetch=fetch_hour):
 def publish(
     site, raw, day, league, index, *, tw=None, ids=None, end=None, fetch=fetch_hour
 ):
-    """Replace this day only, recompute the union, and keep the latest report at the index."""
-    slug = league.lower().replace(" ", "-")
-    if not re.fullmatch("[a-z0-9][a-z0-9-]*", slug):
-        raise ValueError("Invalid league")
+    """Validate a previously downloaded HTML report before importing it."""
     text = raw.decode("utf-8-sig")
     desc = Description(text)
     if report_date(desc.title) != day:
         raise ValueError("Unexpected report date")
     supplied, others = split_report(raw, league)
+    return publish_rows(
+        site,
+        day,
+        league,
+        index,
+        supplied,
+        others,
+        desc,
+        raw=raw,
+        tw=tw,
+        ids=ids,
+        end=end,
+        fetch=fetch,
+    )
+
+
+def publish_rows(
+    site,
+    day,
+    league,
+    index,
+    supplied,
+    others,
+    desc,
+    *,
+    raw=None,
+    tw=None,
+    ids=None,
+    end=None,
+    fetch=fetch_hour,
+):
+    """Replace this day only, recompute the union, and keep the latest report at the index."""
+    slug = league.lower().replace(" ", "-")
+    if not re.fullmatch("[a-z0-9][a-z0-9-]*", slug):
+        raise ValueError("Invalid league")
     main, watch = listings(*curate(supplied, others, index, current=True))
     folder = site / "poe2" / "prices"
     archive = folder / slug
@@ -395,7 +432,11 @@ def publish(
             or not (archive / (key + ".html")).is_file()
         ):
             raise ValueError("Incomplete day archive")
-    digest = "<!-- input-sha256 " + sha256(raw).hexdigest() + " -->"
+    digest = (
+        "<!-- input-sha256 " + sha256(raw).hexdigest() + " -->"
+        if raw
+        else "<!-- poe2_daily -->"
+    )
     same = archive / (stamp + ".html")
     if (
         end
@@ -426,7 +467,9 @@ def publish(
                 raise ValueError("Refusing to remove existing dates")
     items = combine(*(batches[d] for d in days))
     package = encode(dict(version=1, scope=scope, days=days, items=items))
-    fields = values(text, desc, stamp, league, main, watch)
+    fields = values(
+        raw.decode("utf-8-sig") if raw else "", desc, stamp, league, main, watch
+    )
     nav = '<nav class="sources" aria-label="日档"><a href="../">最新日报与历史日期</a></nav>'
     document = render(fields, nav) + digest
     if stamp != days[-1]:
@@ -438,7 +481,8 @@ def publish(
     links = "".join(f'<a href="{slug}/{d}.html">{d}</a>' for d in reversed(days))
     menus = (
         f'<details class="notes"><summary>历史日报 · {len(days)} 天</summary>'
-        f'<nav class="sources" aria-label="日档">{links}<a href="season.json" download>下载赛季资料</a></nav></details>'
+        f'<nav class="sources" aria-label="日档"><a href="{slug}/{days[-1]}.html" download>下载最新日报</a>'
+        f'{links}<a href="season.json" download>下载赛季资料</a></nav></details>'
     )
     # Only replace explicit files. The git commit is the publication boundary.
     archive.mkdir(parents=True, exist_ok=True)

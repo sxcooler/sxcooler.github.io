@@ -1799,9 +1799,11 @@ function useBrowserLocale(scope){
 useBrowserLocale(document);
 window.addEventListener('languagechange',()=>useBrowserLocale(document));
 function dbName(r){
- if(!r.dbPath) return esc(r.zh);
+ const name=esc(r.zh==='—'?r.en:r.zh);
+ const url=r.dbPath?'https://poe2db.tw/us/'+r.dbPath:r.url;
+ if(!url) return name;
  const details=r.alias?' data-tip="'+esc('别名 · '+r.alias)+'"':'';
- return '<a class="db-item" href="https://poe2db.tw/us/'+esc(r.dbPath)+'"'+details+' target="_blank" rel="noreferrer" aria-label="'+esc(r.zh+'，在 PoE2DB 查看物品')+'">'+esc(r.zh)+'</a>';
+ return '<a class="db-item" href="'+esc(url)+'"'+details+' target="_blank" rel="noreferrer" aria-label="'+name+(r.dbPath?'，在 PoE2DB 查看物品':'，查看来源')+'">'+name+'</a>';
 }
 function rowHtml(r){
  const inD=fx>0&&r.e>=fx&&r.en!=='Divine Orb';
@@ -1813,7 +1815,7 @@ function rowHtml(r){
  const warn=/待核|异常|低样本|过期|previous|fixed/i.test(priceInfo);
  const price=hint(r.e==null?'待核':(warn?'⚠ ':'')+amount+' <span class="unit">'+(inD?'d':'e')+'</span>',priceInfo,'money','button');
  const info=hint(esc(r.liq)+ico('info'),r.reason,'signal'+(traded?' ok':''),'button');
- const v=r.v==='—'?mark:esc(r.v);
+ const v=r.variant.includes('\n')?(r.v==='—'?'':esc(r.v)+' · ')+'其他报价':r.v==='—'?mark:esc(r.v);
  return '<tr data-index="'+r.n+'"><td>'+r.n+'</td><td data-number="'+r.n+'">'+esc(r.cat)+(r.tier?'<br><small>'+esc(r.tier)+'</small>':'')+'</td>'+
  '<td lang="en"><span class="plain">'+esc(r.en)+'</span><button type="button" class="toggle-row" aria-expanded="false">'+esc(r.en)+ico('chevron')+'</button></td>'+
  '<td lang="zh-Hant">'+dbName(r)+'</td><td data-label="底材">'+(r.base==='—'?mark:hint('<span lang="zh-Hant">'+esc(['—','待核',''].includes(r.baseZh)?r.base:r.baseZh)+'</span>',r.base,'basename','button'))+'</td>'+
