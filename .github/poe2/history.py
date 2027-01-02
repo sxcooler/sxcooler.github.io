@@ -90,37 +90,31 @@ def curate(main, watch, index, *, current=False):
         row = dict(original)
         name = row["en"].strip()
         price = row.get("e")
+        tier = (row.get("tier") or "").strip()
+        row["tier"] = tier
         # Early offline fixtures contained acquisition notes without prices.
         if not name or (
             (current or "e" in row)
+            and not (tier and price is None)
             and (
                 type(price) not in (int, float)
                 or not math.isfinite(price)
-                or price <= 50
+                or price <= 0
+                or (not tier and price <= 50)
             )
         ):
             raise ValueError("无效日报单价或名称")
         row["en"] = name
-        source = row.get("priceSource", "")
-        if "poe2filter" in source.lower():
-            # Older verified reports did not include a type marker.
-            states = re.findall(r"\btype\s*[:=：]\s*([\w.-]+)", source, re.I)
-            if "type" in row:
-                states.append(str(row["type"]))
-            if (
-                (current and not states)
-                or any(x != "0" for x in states)
-                or re.search(r"\b(?:fixed|previous)\b", source, re.I)
-            ):
-                observations.append(observe_row(row, "PoE2Filter 非当期有效估价"))
-                continue
         row["cat"] = row["cat"].strip()
+        if tier and row["cat"] == "传奇":
+            # Tier movement arrows are visible next to the base on PoE2Filter.
+            row["base"] = (row.get("base") or "").rstrip(" ↑↓")
         if row["cat"] == "传奇" and placeholder(row.get("base")):
             base = index.get(name)
-            if not base:
+            if not base and not tier:
                 observations.append(observe_row(row, "传奇底材或变体待核"))
                 continue
-            row["base"] = base
+            row["base"] = base or "—"
         accepted.append(row)
     return accepted, observations
 
@@ -130,6 +124,15 @@ def references(main, watch, index):
     for row in main:
         if not row["en"]:
             raise ValueError("日报物品名缺失")
+        # Normal also lists cheap and unpriced items. They are not watch alerts.
+        if row.get("tier") and (row.get("e") or 0) <= 50:
+            other = row.get("otherE")
+            if (
+                type(other) not in (int, float)
+                or not math.isfinite(other)
+                or other <= 50
+            ):
+                continue
         base = row["base"] if row["cat"] == "传奇" else ""
         if base in ("—", "-"):
             continue
@@ -145,7 +148,7 @@ def references(main, watch, index):
         name = row[0]
         if name in index:
             notes.append(dict(name=name, base=index[name], high=False, method=""))
-    return combine(checked(notes))
+    return combine(checked(notes, allow_empty=any(r.get("tier") for r in main)))
 
 
 def report(raw, config):
@@ -158,8 +161,8 @@ def report(raw, config):
     return references(main, watch, index)
 
 
-def checked(rows):
-    if not isinstance(rows, list) or not rows:
+def checked(rows, *, allow_empty=False):
+    if not isinstance(rows, list) or (not rows and not allow_empty):
         raise ValueError("资料为空")
     for r in rows:
         if (

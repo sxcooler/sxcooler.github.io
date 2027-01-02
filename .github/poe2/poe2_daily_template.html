@@ -474,6 +474,7 @@ gap: 9px;
 }
 .tools {
 flex: 1 1 auto;
+flex-wrap: wrap;
 }
 .search,.select {
 border: 1px solid var(--faint);
@@ -805,7 +806,6 @@ font-size: 12.5px;
 }
 #items td:nth-child(2) {
 font-size: 13px;
-white-space: nowrap;
 }
 #items td:nth-child(3) {
 color: var(--ink);
@@ -847,7 +847,8 @@ color: var(--dim);
 color: var(--active);
 font-size: 14px;
 font-weight: 680;
-white-space: nowrap;
+max-width: 100%;
+overflow-wrap: anywhere;
 letter-spacing: .005em;
 }
 .money .unit {
@@ -1566,7 +1567,7 @@ SOFTWARE. */#items td a.db-item{color:inherit;font-size:inherit}
   <div class="summary">
    <span>@@LEAGUE@@ <b>普通赛季</b></span>
    <span>@@STAMP@@ <b>北京</b></span>
-   <span>单价超过 <strong>50 e</strong></span>
+   <span id="scope">单价超过 <strong>50 e</strong></span>
    <span><strong>@@TOTAL@@ 件</strong>（传奇 @@UNIQUE@@，非传奇 @@OTHER@@）</span>
   </div>
   @@NAV@@
@@ -1575,6 +1576,7 @@ SOFTWARE. */#items td a.db-item{color:inherit;font-size:inherit}
   <div class="tools">
    <label class="search"><svg aria-hidden="true"><use href="#search"/></svg><input type="search" id="q" aria-label="搜索物品" placeholder="搜索英文名、繁中名、底材或来源" autocomplete="off"></label>
    <label class="select"><select id="cat" aria-label="筛选物品类别"><option value="">全部类别</option></select><svg aria-hidden="true"><use href="#chevron"/></svg></label>
+   <label class="select" hidden><select id="tier" aria-label="筛选 Normal 分栏或补充项"><option value="">全部分栏</option><option value="normal">Normal 原序</option><option value="extra">其他来源补充</option><option value="high">超过 50 e</option></select><svg aria-hidden="true"><use href="#chevron"/></svg></label>
    <label class="select"><select id="status" aria-label="筛选流动性或单价来源"><option value="">全部状态</option><optgroup label="流动性"><option value="trade">有成交</option><option value="unknown">成交未知</option><option value="none">未见成交</option></optgroup><optgroup label="单价来源"><option value="estimate">估价</option><option value="hourly">成交均价</option></optgroup></select><svg aria-hidden="true"><use href="#chevron"/></svg></label>
    <output id="count" aria-live="polite">@@TOTAL@@ / @@TOTAL@@</output>
   </div>
@@ -1598,7 +1600,7 @@ SOFTWARE. */#items td a.db-item{color:inherit;font-size:inherit}
    </div>
   </div>
  </div>
- <div class="frame" id="results" tabindex="0" role="region" aria-label="单价超过 50 e 的物品">
+ <div class="frame" id="results" tabindex="0" role="region" aria-label="物品查询结果">
   <table id="items" aria-label="按单件价格排序的高价值物品">
    <colgroup><col class="rank"><col class="category"><col class="ename"><col class="zname"><col class="base"><col class="variant"><col class="price"><col class="time"><col class="liq"><col class="gain"><col class="ref"></colgroup>
    <thead><tr>
@@ -1654,7 +1656,7 @@ SOFTWARE. */#items td a.db-item{color:inherit;font-size:inherit}
 <script>'use strict';
 const root=document.documentElement, $=s=>document.getElementById(s);
 const [all,other]=JSON.parse($('data').textContent);
-const q=$('q'),cat=$('cat'),statusBox=$('status'),panel=$('results'),tip=$('tip');
+const q=$('q'),cat=$('cat'),tier=$('tier'),statusBox=$('status'),panel=$('results'),tip=$('tip');
 const esc=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const norm=s=>s.toLowerCase().replace(/[‘’]/g,"'").replace(/\s+/g,' ').trim();
 const money=(v,digits=2)=>v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:digits});
@@ -1777,6 +1779,12 @@ addEventListener('scroll',hide,true);addEventListener('resize',hide);
 for(const c of [...new Set(all.map(r=>r.cat))].sort((a,b)=>all.filter(r=>r.cat===b).length-all.filter(r=>r.cat===a).length)){
  const option=document.createElement('option');option.value=c;option.textContent=c;cat.append(option);
 }
+const tiers=new Set(all.filter(r=>r.tier).sort((a,b)=>a.pos-b.pos).map(r=>r.tier));
+if(tiers.size){
+ tier.parentElement.hidden=false;
+ $('scope').textContent='Normal + 其他来源 >50 e';
+ for(const name of tiers)tier.add(new Option(name,'tier:'+name));
+}
 
 function useBrowserLocale(scope){
  const language=navigator.languages?.[0]||navigator.language||'en';
@@ -1792,42 +1800,51 @@ useBrowserLocale(document);
 window.addEventListener('languagechange',()=>useBrowserLocale(document));
 function dbName(r){
  if(!r.dbPath) return esc(r.zh);
- const details=r.alias?' data-tip="'+esc('PoE2DB 繁中名为「'+r.alias+'」。此处保留原表译名。')+'"':'';
+ const details=r.alias?' data-tip="'+esc('别名 · '+r.alias)+'"':'';
  return '<a class="db-item" href="https://poe2db.tw/us/'+esc(r.dbPath)+'"'+details+' target="_blank" rel="noreferrer" aria-label="'+esc(r.zh+'，在 PoE2DB 查看物品')+'">'+esc(r.zh)+'</a>';
 }
 function rowHtml(r){
  const inD=fx>0&&r.e>=fx&&r.en!=='Divine Orb';
  const traded=r.liq==='有成交';
- const amount=money(inD?r.e/fx:r.e),dvalue=money(r.e/fx,4);
+ const amount=money(inD?r.e/fx:r.e||0),dvalue=money(r.e/fx,4);
  const source=r.priceSource;
- const priceInfo=(!(fx>0)?'按崇高石显示':inD?'折合 '+money(r.e,4)+' e':r.en==='Divine Orb'?'神圣石参考价 '+money(r.e,4)+' e':'约合 '+dvalue+' d')+'\n'+source+(r.latest?'\n'+r.latest:'');
+ const priceInfo=(r.e==null?'暂无单价':!(fx>0)?'按崇高石显示':inD?'折合 '+money(r.e,4)+' e':r.en==='Divine Orb'?'神圣石参考价 '+money(r.e,4)+' e':'约合 '+dvalue+' d')+'\n'+source+(r.latest?'\n'+r.latest:'');
  const mark='<span class="dash">—</span>';
- const price=hint(amount+' <span class="unit">'+(inD?'d':'e')+'</span>',priceInfo,'money','button');
+ const warn=/待核|异常|低样本|过期|previous|fixed/i.test(priceInfo);
+ const price=hint(r.e==null?'待核':(warn?'⚠ ':'')+amount+' <span class="unit">'+(inD?'d':'e')+'</span>',priceInfo,'money','button');
  const info=hint(esc(r.liq)+ico('info'),r.reason,'signal'+(traded?' ok':''),'button');
  const v=r.v==='—'?mark:esc(r.v);
- return '<tr data-index="'+r.n+'"><td>'+r.n+'</td><td data-number="'+r.n+'">'+esc(r.cat)+'</td>'+
+ return '<tr data-index="'+r.n+'"><td>'+r.n+'</td><td data-number="'+r.n+'">'+esc(r.cat)+(r.tier?'<br><small>'+esc(r.tier)+'</small>':'')+'</td>'+
  '<td lang="en"><span class="plain">'+esc(r.en)+'</span><button type="button" class="toggle-row" aria-expanded="false">'+esc(r.en)+ico('chevron')+'</button></td>'+
- '<td lang="zh-Hant">'+dbName(r)+'</td><td data-label="底材">'+(r.base==='—'?mark:hint('<span lang="zh-Hant">'+esc(r.baseZh)+'</span>',r.base,'basename','button'))+'</td>'+
+ '<td lang="zh-Hant">'+dbName(r)+'</td><td data-label="底材">'+(r.base==='—'?mark:hint('<span lang="zh-Hant">'+esc(['—','待核',''].includes(r.baseZh)?r.base:r.baseZh)+'</span>',r.base,'basename','button'))+'</td>'+
  '<td data-label="变体">'+hint(v,r.variant)+'</td><td>'+price+'</td>'+
  '<td data-label="时间（北京）">'+hint(esc(r.tm),r.detail)+'</td><td data-label="流动性">'+info+'</td>'+
  '<td data-label="获取方式">'+hint(esc(r.got),r.method)+'</td>'+
  '<td data-label="证据">'+(r.url?'<a href="'+esc(r.url)+'" target="_blank" rel="noreferrer" aria-label="查看 '+esc(r.en)+' 的资料">查看'+ico('link')+'</a>':mark)+'</td></tr>';
 }
 let by='e',order=-1;
-const model=all.map(r=>({row:r,text:norm([r.en,r.zh,r.alias,r.cat,r.base,r.baseZh,r.v,r.method,r.got,r.priceSource,r.url,r.liq].join(' ')),html:rowHtml(r)}));
+const model=all.map(r=>({row:r,text:norm([r.en,r.zh,r.alias,r.cat,r.base,r.baseZh,r.v,r.variant,r.tier,r.method,r.got,r.priceSource,r.latest,r.url,r.liq].join(' ')),html:rowHtml(r)}));
 function update(){
  hide();
- const query=norm(q.value).split(' '),filter=cat.value,state=statusBox.value;
- const items=model.filter(({row:r,text})=>(!filter||r.cat===filter)&&(!state||
+ const query=norm(q.value).split(' '),filter=cat.value,state=statusBox.value,group=tier.value;
+ const grouped=group==='normal'||group.startsWith('tier:');
+ const items=model.filter(({row:r,text})=>(!filter||r.cat===filter)&&
+  (!group||(group==='normal'&&r.tier)||(group==='extra'&&!r.tier)||(group==='high'&&(r.e>50||r.otherE>50))||group==='tier:'+r.tier)&&(!state||
   (state==='trade'&&r.liq==='有成交')||(state==='unknown'&&r.liq==='未知')||(state==='none'&&r.liq==='未见成交')||
-  (state==='estimate'&&!r.priceSource.startsWith('GGG'))||(state==='hourly'&&r.priceSource.startsWith('GGG')))&&query.every(x=>text.includes(x)));
+  (state==='estimate'&&!r.priceSource.startsWith('GGG'))||(state==='hourly'&&/GGG/.test(r.priceSource+r.latest)))&&query.every(x=>text.includes(x)));
  items.sort(({row:a},{row:b})=>{
+   if(grouped&&by==='pos')return a.pos-b.pos;
+   if(by==='e'&&(a.e==null||b.e==null))return (a.e==null)-(b.e==null);
    const diff=['en','zh'].includes(by)?a[by].localeCompare(b[by],by==='en'?'en':'zh-Hant'):a[by]-b[by];
    return order*diff||a.n-b.n
  });
  $('rows').innerHTML=items.map(it=>it.html).join('');
  useBrowserLocale($('rows'));
- $('count').textContent=items.length+' / '+all.length;
+ const matches=other.filter(row=>query.every(x=>norm(row.join(' ')).includes(x)));
+ $('more').innerHTML=matches.map(watchHtml).join('');
+ $('watch').querySelector('summary span').textContent=matches.length+' 件';
+ if(query[0])$('watch').open=!!matches.length;
+ $('count').textContent=items.length+' / '+all.length+(query[0]&&matches.length?' · 观察 '+matches.length:'');
  $('empty').hidden=items.length!==0;
  panel.scrollTop=0;
 }
@@ -1844,8 +1861,16 @@ for(const th of document.querySelectorAll('th[data-by]')){
  });
 }
 q.oninput=cat.onchange=statusBox.onchange=update;
-$('reset').onclick=()=>{q.value=cat.value=statusBox.value='';update();q.focus()};
-$('more').innerHTML=other.map(([en,val,peak,short,full,why,detail])=>'<tr><td>'+esc(en)+'</td><td>'+(!Number.isFinite(+val)||!val?'—':money(+val,4))+'</td><td>'+(!Number.isFinite(+peak)||!peak?'—':money(+peak,4))+'</td><td>'+hint(esc(short),full)+'</td><td>'+hint(esc(why),detail.replaceAll('ex','e'))+'</td></tr>').join('');
+tier.onchange=()=>{
+ by=tier.value==='normal'||tier.value.startsWith('tier:')?'pos':'e';order=-1;
+ for(const th of document.querySelectorAll('th[data-by]')){
+  th.setAttribute('aria-sort',th.dataset.by===by?'descending':'none');
+  th.querySelector('use')?.setAttribute('href',th.dataset.by===by?'#sort':'#both');
+ }
+ update();
+};
+$('reset').onclick=()=>{q.value=cat.value=statusBox.value=tier.value='';tier.onchange();q.focus()};
+const watchHtml=([en,val,peak,short,full,why,detail])=>'<tr><td>'+esc(en)+'</td><td>'+(!Number.isFinite(+val)||!val?'—':money(+val,4))+'</td><td>'+(!Number.isFinite(+peak)||!peak?'—':money(+peak,4))+'</td><td>'+hint(esc(short),full)+'</td><td>'+hint(esc(why),detail)+'</td></tr>';
 update();
 let openBeforePrint=false;
 addEventListener('beforeprint',()=>{hide();openBeforePrint=$('watch').open;$('watch').open=true});
