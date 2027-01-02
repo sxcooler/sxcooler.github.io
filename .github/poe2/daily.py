@@ -48,7 +48,7 @@ def generate(site, cfg, now, fetch=pages.fetch_hour):
     desc = pages.Description("")
     desc.guide = [
         "选“Normal 原序”可按网页分栏浏览，包括同底材低价物品和缺价项。",
-        "点击单价可比较来源与时间。点“其他报价”查看符锻、腐化和孔数不同的挂牌。",
+        "点击单价可比较来源、时间和不同版本的报价。通货请在游戏内交易，其他物品可点最右侧「搜索」前往官方市集。",
         "按繁中名称打开物品资料。流动性只统计可确认的官方交易所成交。",
     ]
     desc.methods = [

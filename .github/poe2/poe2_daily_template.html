@@ -7,8 +7,14 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>PoE2 国际服赛季高价值物品与获取方式@@SUFFIX@@ · @@DATE@@</title>
-<script>(()=>{
- const match=location.hash.match(/^#(teal|blue|amber)(?:-(light|dark|system))?$/);
+<script>
+const appearanceKey='poe2.prices.appearance';
+const appearancePattern=/^#(teal|blue|amber)(?:-(light|dark|system))?$/;
+(()=>{
+ let match=location.hash.match(appearancePattern);
+ if(!match){
+  try{match=localStorage.getItem(appearanceKey)?.match(appearancePattern)}catch{}
+ }
  const page=document.documentElement;
  page.dataset.theme=match?.[1]||'teal';
  page.dataset.preference=match?.[2]||'system';
@@ -709,28 +715,25 @@ width: 3.2%;
 width: 7.8%;
 }
 .ename {
-width: 15.5%;
+width: 16.5%;
 }
 .zname {
-width: 11.2%;
+width: 11.8%;
 }
 .base {
-width: 9.7%;
-}
-.variant {
-width: 5.7%;
+width: 10.2%;
 }
 .price {
-width: 8.2%;
+width: 8.6%;
 }
 .time {
 width: 9.5%;
 }
 .liq {
-width: 6%;
+width: 6.4%;
 }
-.ref {
-width: 4.6%;
+.trade {
+width: 6%;
 }
 th,td {
 padding: 10px 10px;
@@ -815,23 +818,20 @@ word-break: normal;
 #items td:nth-child(4) {
 color: var(--ink);
 }
-#items td:nth-child(5),#items td:nth-child(6),#items td:nth-child(10) {
+#items td:nth-child(5),#items td:nth-child(7),#items td:nth-child(8),#items td:nth-child(9) {
 font-size: 13px;
 }
-#items td:nth-child(6),#items td:nth-child(8),#items td:nth-child(9),#items td:nth-child(11) {
+#items td:nth-child(7),#items td:nth-child(8),#items td:last-child {
 white-space: nowrap;
 }
-#items :is(td,th):nth-child(7) {
+#items :is(td,th):nth-child(6) {
 text-align: right;
 padding-right: 17px;
 }
-#items td:nth-child(8),#items td:nth-child(9) {
-font-size: 13px;
-}
-#items td:nth-child(10) {
+#items td:nth-child(9) {
 word-break: normal;
 }
-#items td:nth-child(11) svg {
+#items td:last-child svg {
 width: 12px;
 height: 12px;
 vertical-align: -1px;
@@ -1011,7 +1011,7 @@ margin-right: 7px;
 #items :is(td,th) {
 padding-inline: 8px;
 }
-#items :is(td,th):nth-child(7) {
+#items :is(td,th):nth-child(6) {
 padding-right: 11px;
 }
 #items td:nth-child(2) {
@@ -1022,9 +1022,6 @@ width: 8.2%;
 }
 .time {
 width: 9.9%;
-}
-.ref {
-width: 5%;
 }
 .liq {
 width: 6.1%;
@@ -1059,10 +1056,10 @@ gap: 6px;
 font-size: 13px;
 padding-inline: 7px;
 }
-#items td:nth-child(2),#items td:nth-child(8) {
+#items td:nth-child(2),#items td:nth-child(7) {
 font-size: 12.5px;
 }
-#items :is(td,th):nth-child(7) {
+#items :is(td,th):nth-child(6) {
 padding-right: 8px;
 }
 .category {
@@ -1074,9 +1071,6 @@ width: 8.5%;
 .time {
 width: 10.2%;
 }
-.ref {
-width: 5.3%;
-}
 }
 @media (max-width:1225px) {
 #items {
@@ -1086,7 +1080,7 @@ min-width: 0;
 font-size: 12.5px;
 padding-inline: 5px;
 }
-#items :is(td,th):nth-child(7) {
+#items :is(td,th):nth-child(6) {
 padding-right: 6px;
 }
 .rank {
@@ -1110,14 +1104,11 @@ width: 84px;
 .time {
 width: 104px;
 }
-.variant {
-width: 52px;
-}
 .liq {
 width: 72px;
 }
-.ref {
-width: 54px;
+.trade {
+width: 62px;
 }
 .money {
 font-size: 13px;
@@ -1231,7 +1222,7 @@ display: block;
 }
 #items tr {
 display: grid;
-grid-template-columns: 1.35fr 1fr 80px;
+grid-template-columns: minmax(0,1.35fr) minmax(0,1fr) 74px 54px;
 align-items: center;
 padding: 0 7px;
 border-bottom: 1px solid var(--line);
@@ -1251,8 +1242,17 @@ font-size: 12.5px;
 height: auto;
 padding-block: 2px;
 }
-#items :is(td,th):is(:nth-child(3),:nth-child(4),:nth-child(7)) {
+#items :is(td,th):is(:nth-child(3),:nth-child(4),:nth-child(6),:last-child) {
 display: block;
+}
+#items :is(td,th):last-child {
+grid-column: -2;
+grid-row: 1;
+}
+#items td:last-child a {
+display: inline-flex;
+align-items: center;
+min-height: 32px;
 }
 #items :is(td,th):nth-child(3) {
 grid-column: 1;
@@ -1262,7 +1262,7 @@ grid-row: 1;
 grid-column: 2;
 grid-row: 1;
 }
-#items :is(td,th):nth-child(7) {
+#items :is(td,th):nth-child(6) {
 grid-column: 3;
 grid-row: 1;
 padding-right: 2px;
@@ -1282,7 +1282,7 @@ padding-top: 0;
 #items td:nth-child(2):before {
 content: attr(data-number) ' · ';
 }
-#items td:nth-child(10) {
+#items td:nth-child(9) {
 display: block;
 grid-column: 2/-1;
 grid-row: 2;
@@ -1308,7 +1308,7 @@ color: var(--active);
 tr.expanded .toggle-row svg {
 transform: rotate(180deg);
 }
-#items tr.expanded td:is(:nth-child(5),:nth-child(6),:nth-child(8),:nth-child(9),:nth-child(11)) {
+#items tr.expanded td:is(:nth-child(5),:nth-child(7),:nth-child(8)) {
 grid-column: 1/-1;
 display: flex;
 gap: 9px;
@@ -1316,14 +1316,14 @@ font-size: 12px;
 padding-block: 4px;
 white-space: normal;
 }
-#items tr.expanded td:nth-child(10) {
+#items tr.expanded td:nth-child(9) {
 grid-column: 1/-1;
 grid-row: auto;
 white-space: normal;
 text-align: left;
 display: flex;
 font-size: 12px;
-padding-top: 4px;
+padding-block: 4px 10px;
 gap: 9px;
 }
 #items tr.expanded td:nth-child(2) {
@@ -1334,9 +1334,6 @@ content: attr(data-label);
 min-width: 74px;
 color: var(--dim);
 text-align: left;
-}
-#items tr.expanded td:last-child {
-padding-bottom: 10px;
 }
 }
 @media (min-width:921px) {
@@ -1363,7 +1360,7 @@ gap: 5px 16px;
 flex: initial;
 }
 #items tr {
-grid-template-columns: 86px 1.35fr 1fr 85px 115px;
+grid-template-columns: 86px minmax(0,1.35fr) minmax(0,1fr) 85px 115px 54px;
 }
 #items :is(td,th):nth-child(2) {
 display: block;
@@ -1383,18 +1380,18 @@ grid-row: 1;
 grid-column: 3;
 grid-row: 1;
 }
-#items :is(td,th):nth-child(7) {
+#items :is(td,th):nth-child(6) {
 grid-column: 4;
 grid-row: 1;
 padding-right: 10px;
 }
-#items :is(td,th):nth-child(8) {
+#items :is(td,th):nth-child(7) {
 display: block;
 grid-column: 5;
 grid-row: 1;
 white-space: nowrap;
 }
-#items tr.expanded td:nth-child(8) {
+#items tr.expanded td:nth-child(7) {
 grid-column: 5;
 grid-row: 1;
 }
@@ -1402,15 +1399,11 @@ grid-row: 1;
 grid-column: 1;
 grid-row: 1;
 }
-#items tr.expanded td:nth-child(8):before {
+#items tr.expanded td:nth-child(7):before {
 display: none;
 }
-#items td:nth-child(10) {
+#items td:nth-child(9) {
 display: none;
-}
-#items tr.expanded td:nth-child(10) {
-grid-column: 1/-1;
-grid-row: auto;
 }
 }
 @media (max-width:460px) {
@@ -1601,17 +1594,17 @@ SOFTWARE. */#items td a.db-item{color:inherit;font-size:inherit}
   </div>
  </div>
  <div class="frame" id="results" tabindex="0" role="region" aria-label="物品查询结果">
-  <table id="items" aria-label="按单件价格排序的高价值物品">
-   <colgroup><col class="rank"><col class="category"><col class="ename"><col class="zname"><col class="base"><col class="variant"><col class="price"><col class="time"><col class="liq"><col class="gain"><col class="ref"></colgroup>
+  <table id="items" data-league="@@LEAGUE@@" aria-label="按单件价格排序的高价值物品">
+   <colgroup><col class="rank"><col class="category"><col class="ename"><col class="zname"><col class="base"><col class="price"><col class="time"><col class="liq"><col class="gain"><col class="trade"></colgroup>
    <thead><tr>
     <th scope="col" data-by="n" aria-sort="none"><button type="button" aria-label="按原排名排序">#</button></th>
     <th scope="col">类别</th>
     <th scope="col" data-by="en" aria-sort="none"><button type="button">英文名<svg aria-hidden="true"><use href="#both"/></svg></button></th>
     <th scope="col" data-by="zh" aria-sort="none"><button type="button">繁中名<svg aria-hidden="true"><use href="#both"/></svg></button></th>
-    <th scope="col">底材</th><th scope="col">变体</th>
+    <th scope="col">底材</th>
     <th scope="col" data-by="e" aria-sort="descending"><button type="button">单价<svg aria-hidden="true"><use href="#sort"/></svg></button></th>
     <th scope="col" data-by="t" aria-sort="none"><button type="button">时间（北京）<svg aria-hidden="true"><use href="#both"/></svg></button></th>
-    <th scope="col">流动性</th><th scope="col">获取方式</th><th scope="col">证据</th>
+    <th scope="col">流动性</th><th scope="col">获取方式</th><th scope="col">交易所</th>
    </tr></thead>
    <tbody id="rows"></tbody>
   </table>
@@ -1718,6 +1711,9 @@ function setupDropdown(button,property){
   root.dataset[property]=option.dataset.value;
   applyAppearance();
   closeDropdown(true);
+  const choice='#'+root.dataset.theme+'-'+root.dataset.preference;
+  try{localStorage.setItem(appearanceKey,choice)}catch{}
+  if(appearancePattern.test(location.hash))history.replaceState(null,'',choice);
  };
  list.onkeydown=e=>{
   const at=options.indexOf(document.activeElement);
@@ -1805,6 +1801,14 @@ function dbName(r){
  const details=r.alias?' data-tip="'+esc('别名 · '+r.alias)+'"':'';
  return '<a class="db-item" href="'+esc(url)+'"'+details+' target="_blank" rel="noreferrer" aria-label="'+name+(r.dbPath?'，在 PoE2DB 查看物品':'，查看来源')+'">'+name+'</a>';
 }
+const tradeBase='https://www.pathofexile.com/trade2/search/poe2/'+encodeURIComponent($('items').dataset.league)+'?q=';
+function tradeUrl(r){
+ // Some gem names have different capitalization on the market and PoE2Filter.
+ const title=(r.dbPath||'').replaceAll('_',' ');
+ const type=title.toLowerCase()===r.en.toLowerCase()?title:r.en;
+ const query=r.cat==='传奇'?{name:r.en,type:r.base==='—'?undefined:r.base}:{type};
+ return tradeBase+encodeURIComponent(JSON.stringify({query}));
+}
 function rowHtml(r){
  const inD=fx>0&&r.e>=fx&&r.en!=='Divine Orb';
  const traded=r.liq==='有成交';
@@ -1813,16 +1817,19 @@ function rowHtml(r){
  const priceInfo=(r.e==null?'暂无单价':!(fx>0)?'按崇高石显示':inD?'折合 '+money(r.e,4)+' e':r.en==='Divine Orb'?'神圣石参考价 '+money(r.e,4)+' e':'约合 '+dvalue+' d')+'\n'+source+(r.latest?'\n'+r.latest:'');
  const mark='<span class="dash">—</span>';
  const warn=/待核|异常|低样本|过期|previous|fixed/i.test(priceInfo);
- const price=hint(r.e==null?'待核':(warn?'⚠ ':'')+amount+' <span class="unit">'+(inD?'d':'e')+'</span>',priceInfo,'money','button');
+ const extra=r.variant.split('\n').slice(1).join('\n');
+ const details=priceInfo+(r.v==='—'?'':'\n当前报价 · '+r.v)+(extra?'\n其他报价\n'+extra:'');
+ const price=hint(r.e==null?'待核':(warn?'⚠ ':'')+amount+' <span class="unit">'+(inD?'d':'e')+'</span>',details,'money','button');
  const info=hint(esc(r.liq)+ico('info'),r.reason,'signal'+(traded?' ok':''),'button');
- const v=r.variant.includes('\n')?(r.v==='—'?'':esc(r.v)+' · ')+'其他报价':r.v==='—'?mark:esc(r.v);
+ const trade=r.cat==='通货'
+  ?hint('—','请使用游戏内通货交易','dash','td')
+  :'<td><a href="'+esc(tradeUrl(r))+'" target="_blank" rel="noreferrer" aria-label="在交易所搜索 '+esc(r.en)+'">搜索'+ico('link')+'</a></td>';
  return '<tr data-index="'+r.n+'"><td>'+r.n+'</td><td data-number="'+r.n+'">'+esc(r.cat)+(r.tier?'<br><small>'+esc(r.tier)+'</small>':'')+'</td>'+
  '<td lang="en"><span class="plain">'+esc(r.en)+'</span><button type="button" class="toggle-row" aria-expanded="false">'+esc(r.en)+ico('chevron')+'</button></td>'+
  '<td lang="zh-Hant">'+dbName(r)+'</td><td data-label="底材">'+(r.base==='—'?mark:hint('<span lang="zh-Hant">'+esc(['—','待核',''].includes(r.baseZh)?r.base:r.baseZh)+'</span>',r.base,'basename','button'))+'</td>'+
- '<td data-label="变体">'+hint(v,r.variant)+'</td><td>'+price+'</td>'+
+ '<td>'+price+'</td>'+
  '<td data-label="时间（北京）">'+hint(esc(r.tm),r.detail)+'</td><td data-label="流动性">'+info+'</td>'+
- '<td data-label="获取方式">'+hint(esc(r.got),r.method)+'</td>'+
- '<td data-label="证据">'+(r.url?'<a href="'+esc(r.url)+'" target="_blank" rel="noreferrer" aria-label="查看 '+esc(r.en)+' 的资料">查看'+ico('link')+'</a>':mark)+'</td></tr>';
+ '<td data-label="获取方式">'+hint(esc(r.got),r.method)+'</td>'+trade+'</tr>';
 }
 let by='e',order=-1;
 const model=all.map(r=>({row:r,text:norm([r.en,r.zh,r.alias,r.cat,r.base,r.baseZh,r.v,r.variant,r.tier,r.method,r.got,r.priceSource,r.latest,r.url,r.liq].join(' ')),html:rowHtml(r)}));
